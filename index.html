@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adab School · Yakka o'yin</title>
-<meta name="claude:search" content="Arab tili so'zlari bo'yicha yakka viktorina: kitob va bosqich tanlanadi, har savolga 20 soniya, to'rtta rangli javob tugmasi, tez javobga ko'proq ball. Bosqichlar, kunlik vazifa, xatolarni takrorlash va uy vazifasi. Kahoot uslubidagi test o'yini.">
+<meta name="description" content="Arab tilidan bilim sinovi: 20 ta savol, jonli reyting. Bepul, ro'yxatdan o'tish shart emas.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Adab School">
+<meta property="og:title" content="Arab tilidan bilim sinovi">
+<meta property="og:description" content="20 ta savol, jonli reyting. Bepul, ro'yxatdan o'tish shart emas.">
+<meta property="og:url" content="https://oyin.adabschool.workers.dev/">
+<meta property="og:image" content="https://oyin.adabschool.workers.dev/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Russo+One&family=Rubik:wght@400;500;700&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -357,16 +363,25 @@ body.yk::before,body.yk::after{display:none}
 .yk .solo .bnote{font:700 13px/1.4 var(--f-ui);color:var(--muted)}
 .yk .solo .bme{font:900 16px/1.3 var(--f-ui);color:var(--blue-ink);background:var(--blue-bg);border-radius:12px;padding:8px 12px;text-align:center}
 .yk .blist{display:flex;flex-direction:column}
-.yk .brw{display:grid;grid-template-columns:32px 1fr auto 64px;align-items:center;gap:8px;padding:8px 6px;border-bottom:1px solid var(--line);font:800 15px/1.3 var(--f-ui);font-variant-numeric:tabular-nums}
+.yk .brw{display:grid;grid-template-columns:32px 1fr auto 56px;align-items:center;gap:8px;padding:8px 6px;border-bottom:1px solid var(--line);font:800 15px/1.3 var(--f-ui);font-variant-numeric:tabular-nums}
 .yk .blist .brw:last-child{border-bottom:0}
 .yk .brw .rk{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--bg);color:var(--muted);font:900 13px/1 var(--f-ui)}
 .yk .brw.t1 .rk{background:var(--yellow);color:#0A2160}
 .yk .brw.t2 .rk,.yk .brw.t3 .rk{background:var(--yellow-bg);color:var(--yellow-ink)}
 .yk .brw .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.yk .brw .okn{font-size:13px;color:var(--muted)}
-.yk .brw .sc{text-align:right;font-weight:900}
+.yk .brw .okn{font:900 15px/1.3 var(--f-ui)}
+.yk .brw .sc{text-align:right;font:800 13px/1.3 var(--f-ui);color:var(--muted)}
 .yk .brw.me{background:var(--blue-bg);border-radius:12px;border-bottom-color:transparent}
 .yk .board.big .brw{font-size:17px;padding:10px 6px}
+.yk .blist.adm .brw{grid-template-columns:32px 1fr auto 56px auto}
+.yk .solo .bdel{min-width:44px;min-height:36px;border-radius:10px;color:var(--red-ink);background:var(--red-bg);display:grid;place-items:center;font:800 12px/1 var(--f-ui);padding:0 8px}
+.yk .solo .bdel.arm{background:var(--red);color:#fff}
+.yk .lcd{font:900 56px/1.05 var(--f-ui);color:#fff;font-variant-numeric:tabular-nums}
+.yk .send .big2 small{font-size:28px;opacity:.8}
+.yk .livedot{font:900 12px/1 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--red);border-radius:99px;padding:8px 12px}
+.yk .hwmake .lh{font:900 15px/1.3 var(--f-ui);margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.yk .solo form.card{display:flex;flex-direction:column;gap:6px}
+.yk .solo form .bt{align-self:flex-start;margin-top:8px}
 
 </style>
 </head>
@@ -1006,6 +1021,120 @@ function vKids(root){
 }
 const HOME={home:vHome, groups:vGroups, results:vResults, kids:vKids, solo:r=>vSolo(r)};
 
+/* ================= JONLI MUSOBAQA (hammaga bir vaqtda) va BOSHQARUV — faqat o'z saytimizda ================= */
+var LQ=20, LSEC=15000, LSLOT=18000;
+function parseLive(h){ var m=/^jonli-([a-z0-9]{1,8})-s([a-z0-9]{1,8})-t([a-z0-9]{1,8})$/.exec(h); if(!m) return null; var bid=m[1];
+  if(!sBooks().some(function(b){return b.id===bid;})||!PACKS[bid]||!PACKS[bid].DATA) return null;
+  var seed=parseInt(m[2],36), start=parseInt(m[3],36)*60000; if(!(seed>0)||!(start>0)) return null; return {bid:bid,seed:seed,start:start,hash:h}; }
+function liveQs(L){ var D=PACKS[L.bid].DATA, per=Math.ceil(LQ/D.length)+1, ds=[];
+  D.forEach(function(u,i){ ds=ds.concat(sPick(sDescs(L.bid,[u.n]), per, L.seed+i*7919)); });
+  var R=rng(L.seed+11); return sPick(ds, LQ, L.seed+3).map(function(d){ return sMake(L.bid,d,R); }); }
+function lnow(){ return Date.now()+(SOLO.off||0); }
+async function lsync(){ try{ var t0=Date.now(), r=await fetch("/api/now"), d=await r.json(), t1=Date.now(); SOLO.off=d.now-(t0+t1)/2; }catch(e){} }
+function lst(){ Y.live=Y.live||{}; var k=SOLO.live.hash; if(!Y.live[k]){ var ks=Object.keys(Y.live); if(ks.length>4) delete Y.live[ks[0]]; Y.live[k]={ans:[],ms:[],joined:false,posted:false}; } return Y.live[k]; }
+function lScore(st){ var s=0,ok=0,streak=0,ms=0,pts=[]; for(var i=0;i<LQ;i++){ var a=st.ans[i], t=st.ms[i]==null?LSEC:Math.min(LSEC,Math.max(0,st.ms[i]));
+    if(a!=null&&a===SOLO.lq[i].c){ streak++; ok++; pts[i]=500+Math.round(500*(1-t/LSEC))+(streak>=3?100:0); s+=pts[i]; ms+=t; } else { streak=0; pts[i]=0; ms+=(a!=null&&a>=0)?t:LSEC; } }
+  return {s:s,ok:ok,secs:Math.round(ms/1000),pts:pts}; }
+function lClock(ms){ var s=Math.max(0,Math.ceil(ms/1000)), h=Math.floor(s/3600), m=Math.floor(s%3600/60); return h? h+" soat "+String(m).padStart(2,"0")+" daq" : String(m).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); }
+function lHM(t){ var d=new Date(t); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
+function lTop(w,b){ var top=el("header","ytop"); top.append(el("div","brand","<b>Adab School</b><span>Jonli musobaqa</span>"), el("span","bchip",esc(b.title))); w.append(top); }
+function sLive(w){
+  clearInterval(SOLO.lt);
+  var L=SOLO.live, st=lst(), b=bookById(L.bid);
+  if(SOLO.lqk!==L.hash){ SOLO.lq=liveQs(L); SOLO.lqk=L.hash; }
+  if(SOLO.off==null){ SOLO.off=0; lsync().then(function(){ if(APP.view==="solo"&&SOLO.view==="live") render(); }); }
+  var now=lnow(), end=L.start+LQ*LSLOT;
+  if(now>=end) return lDone(w,L,st,b);
+  if(now<L.start||!st.joined) return lLobby(w,L,st,b);
+  return lQ(w,L,st,b);
+}
+function lLobby(w,L,st,b){
+  lTop(w,b);
+  var started=lnow()>=L.start, hero=el("section","hero");
+  var cd=el("div","lcd",started?"Boshlandi!":lClock(L.start-lnow()));
+  hero.append(el("span","yorliq",started?"Musobaqa ketmoqda":"Boshlanishiga qoldi"), cd, el("p",null,"Soat "+lHM(L.start)+" da hammaga bir vaqtda "+LQ+" ta savol chiqadi. Har savolga "+(LSEC/1000)+" soniya."));
+  var gl=el("div","glass"), jn=el("b",null,"–"); var c3=el("div"); c3.append(jn, el("span",null,"ishtirokchi"));
+  gl.append(el("div",null,"<b>"+LQ+"</b><span>savol</span>"), el("div",null,"<b>"+Math.round(LQ*LSLOT/60000)+"</b><span>daqiqa</span>"), c3); hero.append(gl); w.append(hero);
+  var c=el("section","card hwc plain");
+  if(st.joined){ var h=el("h2"); h.textContent="Tayyorsiz, "+(Y.name.trim()||"ishtirokchi")+"!"; c.append(h, el("p",null,"Sahifani yopmang. Vaqt kelganda savollar o'zi boshlanadi.")); }
+  else { var lab=el("label",null,"Ismingiz"); lab.htmlFor="yname"; var inp=el("input"); inp.id="yname"; inp.maxLength=24; inp.placeholder="Ism Familiya"; inp.autocomplete="name"; inp.value=Y.name; inp.oninput=function(){ Y.name=inp.value; ysave(); };
+    c.append(lab, inp, btn(started?"Hozir qo'shilish":"Qo'shilish","bt g",function(){ if(!Y.name.trim()){ toast("Avval ismingizni yozing"); inp.focus(); return; }
+      if(!Y.pid) Y.pid=Math.random().toString(36).slice(2,12)+Date.now().toString(36);
+      st.joined=true; ysave(); bSend("/api/join",{ev:L.hash,pid:Y.pid,name:Y.name.trim().slice(0,24)}); render(); }),
+      el("p","bnote",started?"Musobaqa boshlangan: o'tib ketgan savollar xato hisoblanadi.":"Ismingiz va natijangiz reytingda hammaga ko'rinadi.")); }
+  w.append(c, sCta());
+  var poll=function(){ bGet(L.hash).then(function(d){ if(d&&d.joined!=null) jn.textContent=d.joined; }); }; poll(); var n=0;
+  SOLO.lt=setInterval(function(){ var t=lnow(); if(!started){ cd.textContent=lClock(L.start-t); }
+    if((!started&&t>=L.start)||t>=L.start+LQ*LSLOT){ render(); return; } if(++n%20===0) poll(); },250);
+}
+function lQ(w,L,st,b){
+  var i=Math.min(LQ-1,Math.floor((lnow()-L.start)/LSLOT)), Q=SOLO.lq[i], qEnd=L.start+i*LSLOT+LSEC, slotEnd=L.start+(i+1)*LSLOT;
+  for(var j=0;j<i;j++) if(st.ans[j]==null) st.ans[j]=-1;
+  if(st.ans[i]==null&&lnow()>qEnd-800) st.ans[i]=-1;
+  w.classList.add("quiz");
+  var res=lScore(st), bar=el("div","qtop"), segs=el("div","segs"), sc=el("span","qs",String(res.s));
+  SOLO.lq.forEach(function(q,k){ segs.append(el("i",k<i?(st.ans[k]===q.c?"y":"n"):k===i?"c":"")); });
+  bar.append(el("span","livedot","Jonli"),segs,sc);
+  var meta=el("div","qmeta"); meta.append(el("span",null,(i+1)+" / "+LQ), el("span","strk",""));
+  var tb=el("div","tbar"), tf=el("i"); tb.append(tf);
+  var qc=el("div","qcard"+(Q.sent?" sent":""),Q.q); qc.append(tb);
+  var og=el("div","opts"+(Q.ar?" aro":"")+(Q.sent?" sent":"")), fb=el("p","qfb",""); fb.setAttribute("aria-live","polite");
+  w.append(bar,meta,qc,og,fb);
+  var show=function(){ var k=st.ans[i], ok=k===Q.c, r=lScore(st);
+    [].forEach.call(og.children,function(x,n){ x.disabled=true; x.classList.add(n===Q.c?"right":n===k?"wrong":"dim"); });
+    fb.className="qfb "+(ok?"ok":"no"); fb.textContent=ok?"To'g'ri  +"+r.pts[i]:(k===-1?"Vaqt tugadi":"Xato"); sc.textContent=String(r.s); segs.children[i].className=ok?"y":"n";
+    meta.children[1].textContent=i<LQ-1?"Keyingi savol kutilmoqda…":"Natijalar hisoblanmoqda…"; };
+  Q.opts.forEach(function(o,n){ og.append(btn('<svg class="shp" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">'+SHAPES[n]+'</svg><span class="ot">'+(Q.ar?a(o):o)+'</span>',"opt o"+n,function(){
+    if(st.ans[i]!=null) return; st.ans[i]=n; st.ms[i]=Math.round(LSEC-(qEnd-lnow())); ysave(); beep(n===Q.c); show(); })); });
+  if(st.ans[i]!=null) show();
+  SOLO.lt=setInterval(function(){ var t=lnow(), left=qEnd-t; tf.style.width=Math.max(0,left/LSEC*100)+"%"; tb.classList.toggle("low",left<5000&&left>0);
+    if(left<=0&&st.ans[i]==null){ st.ans[i]=-1; ysave(); beep(false); show(); }
+    if(t>=slotEnd) render(); },100);
+}
+function lDone(w,L,st,b){
+  lTop(w,b);
+  var late=lnow()>L.start+LQ*LSLOT+300000, res=st.joined?lScore(st):null;
+  if(st.joined&&!st.posted&&!late&&!SOLO.lposting){ SOLO.lposting=true; SOLO.board=null;
+    bSend("/api/score",{ev:L.hash,pid:Y.pid,name:Y.name.trim().slice(0,24)||"Ishtirokchi",score:res.s,ok:res.ok,n:LQ,secs:res.secs}).then(function(d){ SOLO.lposting=false;
+      if(d&&!d.err){ st.posted=true; ysave(); } }); }
+  var c=el("section","hero send");
+  if(st.joined){ var nm=el("p","namel"); nm.textContent=Y.name.trim()||"Ishtirokchi";
+    c.append(el("span","yorliq",esc(b.title)+" · jonli musobaqa"), nm, el("div","big2",res.ok+"<small> / "+LQ+"</small>"), el("p","sub2","to'g'ri javob"));
+    var gl=el("div","glass"); [[res.s,"ball"],[Math.round(res.ok*100/LQ)+"%","aniqlik"],[mmss(res.secs),"javob vaqti"]].forEach(function(x){ gl.append(el("div",null,"<b>"+x[0]+"</b><span>"+x[1]+"</span>")); }); c.append(gl); }
+  else c.append(el("span","yorliq",esc(b.title)+" · jonli musobaqa"), el("h1",null,"Musobaqa tugadi"), el("p",null,"Soat "+lHM(L.start)+" da o'tkazildi. Natijalar quyida."));
+  w.append(c);
+  var box=el("section","card board"+(st.joined?"":" big")); box.id="yboard"; bDraw(box,SOLO.board,!st.joined); w.append(box);
+  var tick=bWatch(L.hash,!st.joined); if(SOLO.board||!st.joined||st.posted) tick(); else setTimeout(function(){ if(SOLO.view==="live") tick(); },3000);
+  var r=el("div","brow col");
+  if(st.joined){ var txt=(Y.name.trim()||"Ishtirokchi")+": "+b.title+" jonli musobaqasi. "+res.ok+"/"+LQ+" to'g'ri, "+res.s+" ball";
+    r.append(btn("Natijadan nusxa olish","bt g",function(){ copyText(txt,"Nusxalandi"); })); }
+  r.append(btn("Shu savollarni mashq sifatida yechish","bt w",function(){ SOLO.sinov={bid:L.bid,seed:L.seed,hash:"sinov-"+L.bid+"-s"+L.seed.toString(36)}; SOLO.live=null; playSinov(SOLO.sinov); }));
+  w.append(r, sCta());
+}
+/* ---------- boshqaruv ---------- */
+function aHdr(){ return Y.adm?{authorization:"Bearer "+Y.adm}:{}; }
+async function aCall(path,body){ try{ var r=await fetch("/api/admin/"+path,{method:body?"POST":"GET",headers:Object.assign({"content-type":"application/json"},aHdr()),body:body?JSON.stringify(body):undefined}); var d=await r.json().catch(function(){return {};}); d.status=r.status; return d; }catch(e){ return {err:"net"}; } }
+function sAdmin(w){
+  var top=el("header","ytop"); top.append(el("div","brand","<b>Adab School</b><span>Boshqaruv</span>")); w.append(top);
+  var A0=SOLO.ast;
+  if(!A0){ w.append(el("p","msg","Yuklanmoqda…")); aCall("state").then(function(d){ SOLO.ast=d.err?{err:1}:d; if(SOLO.view==="admin") render(); }); return; }
+  if(A0.err){ w.append(el("p","msg no","Serverga ulanib bo'lmadi."), btn("Qayta urinish","bt w",function(){ SOLO.ast=null; render(); })); return; }
+  if(A0.ok){
+    var c=el("section","card hwc plain"); c.append(el("h2",null,"Boshqaruvga kirgansiz"), el("p",null,"Endi shu brauzerda reyting ekranlarida har ism yonida o'chirish belgisi chiqadi. Quyida kanal uchun havolalar yaratiladi."));
+    c.append(btn("Chiqish","bt w sm",function(){ Y.adm=null; ysave(); SOLO.ast=null; render(); })); w.append(c);
+    sLinks(w, Y.book, true); return; }
+  var f=el("form","card hwc plain"), setup=!A0.set, er=el("p","msg no",SOLO.aerr||"");
+  f.append(el("h2",null,setup?"Boshqaruv parolini o'rnating":"Boshqaruvga kirish"), el("p",null,setup?"Bu parol bilan reytingdan nomaqbul ismlarni o'chirasiz va musobaqa havolalarini yaratasiz. Kamida 8 belgi. Parolni faqat o'zingiz biling.":"Parolni kiriting."));
+  var l1=el("label",null,"Parol"); l1.htmlFor="yadm1"; var p1=el("input"); p1.id="yadm1"; p1.type="password"; p1.autocomplete=setup?"new-password":"current-password"; p1.minLength=8; f.append(l1,p1);
+  var p2=null; if(setup){ var l2=el("label",null,"Parolni takrorlang"); l2.htmlFor="yadm2"; p2=el("input"); p2.id="yadm2"; p2.type="password"; p2.autocomplete="new-password"; f.append(l2,p2); }
+  var sb=el("button","bt g",setup?"Parolni saqlash":"Kirish"); sb.type="submit"; f.append(sb, er);
+  f.onsubmit=function(e){ e.preventDefault(); var pw=p1.value;
+    if(pw.length<8){ er.textContent="Parol kamida 8 belgi bo'lsin."; return; } if(p2&&p2.value!==pw){ er.textContent="Parollar bir xil emas."; return; }
+    sb.disabled=true; aCall(setup?"setup":"login",{pw:pw}).then(function(d){ if(d.token){ Y.adm=d.token; ysave(); SOLO.aerr=""; SOLO.ast=null; render(); return; }
+      SOLO.aerr=d.err==="wrong"?"Parol noto'g'ri.":d.err==="locked"?"Juda ko'p urinish. Bir soatdan keyin qayta urinib ko'ring.":d.err==="set"?"Parol allaqachon o'rnatilgan. Sahifani yangilang.":"Bajarilmadi. Qayta urinib ko'ring."; SOLO.ast=null; render(); }); };
+  w.append(f);
+}
+
 /* ================= YAKKA O'YIN (uyda, telefonda) ================= */
 const ART_URL="https://oyin.adabschool.workers.dev/";
 const YKEY="adab-yakka-v1";
@@ -1017,23 +1146,29 @@ const QN=10, HWN=15, SNN=20, QSEC=20;
 const PUB=true;
 const LIVE=true;
 /* ---- jonli reyting (faqat o'z serverimizda) ---- */
+async function bSend(path,body){ try{ const r=await fetch(path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}); return r.ok?await r.json():{err:1}; }catch(e){ return {err:1}; } }
 async function bPost(body){ try{ const r=await fetch("/api/score",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}); return r.ok?await r.json():{err:1}; }catch(e){ return {err:1}; } }
-async function bGet(ev){ try{ const r=await fetch("/api/board?ev="+encodeURIComponent(ev)+"&pid="+encodeURIComponent(Y.pid||"")); return r.ok?await r.json():null; }catch(e){ return null; } }
+async function bGet(ev){ try{ const r=await fetch("/api/board?ev="+encodeURIComponent(ev)+"&pid="+encodeURIComponent(Y.pid||""),{headers:Y.adm?{authorization:"Bearer "+Y.adm}:{}}); return r.ok?await r.json():null; }catch(e){ return null; } }
 function bDraw(box,d,big){
   box.replaceChildren();
   const hd=el("div","bhd"); hd.append(el("h2",null,"Reyting")); box.append(hd);
   if(!d){ box.append(el("p","bnote","Reyting yuklanmoqda…")); return; }
   if(d.err){ box.append(el("p","bnote","Reytingga ulanib bo'lmadi. Internetni tekshiring.")); return; }
   hd.append(el("span","bcnt",(d.total|0)+" ishtirokchi"));
-  if(d.me&&!big){ const m=el("p","bme"); m.textContent="Siz "+d.me.rank+"-o'rindasiz"+(d.first?"":""); box.append(m); }
-  if(!d.top||!d.top.length){ box.append(el("p","bnote","Hali hech kim yakunlamadi. Birinchi bo'ling!")); return; }
-  const ol=el("div","blist");
-  d.top.forEach((r,i)=>{ const row=el("div","brw"+(r.me?" me":"")+(i<3?" t"+(i+1):"")); const nm=el("span","nm"); nm.textContent=String(r.name||"");
-    row.append(el("span","rk",String(i+1)), nm, el("span","okn",(r.ok|0)+"/"+(r.n|0)), el("b","sc",String(r.score|0))); ol.append(row); });
+  if(d.me&&!big){ const m=el("p","bme"); m.textContent="Siz "+d.me.rank+"-o'rindasiz"; box.append(m); }
+  if(!d.top||!d.top.length){ box.append(el("p","bnote","Hali hech kim yakunlamadi.")); return; }
+  const adm=d.top.some(r=>r.rid), ol=el("div","blist"+(adm?" adm":""));
+  const mk=(rank,r,cls)=>{ const row=el("div","brw"+cls); const nm=el("span","nm"); nm.textContent=String(r.name||"");
+    row.append(el("span","rk",String(rank)), nm, el("b","okn",(r.ok|0)+"/"+(r.n|0)), el("span","sc",String(r.score|0)));
+    if(r.rid){ const x=btn(IC.x,"bdel",()=>{ if(!x.classList.contains("arm")){ x.classList.add("arm"); x.textContent="O'chirilsinmi?"; return; }
+        x.disabled=true; aCall("del",{ev:SOLO.bev,pid:r.rid}).then(dd=>{ if(dd&&dd.top){ SOLO.board=dd; bDraw(box,dd,big); } else if(dd.status===401){ Y.adm=null; ysave(); toast("Boshqaruvga qayta kiring"); } else toast("O'chirilmadi"); }); });
+      x.setAttribute("aria-label","Reytingdan o'chirish: "+String(r.name||"")); row.append(x); }
+    return row; };
+  d.top.forEach((r,i)=>ol.append(mk(i+1,r,(r.me?" me":"")+(i<3?" t"+(i+1):""))));
   box.append(ol);
-  if(d.me&&d.me.rank>d.top.length&&!big){ const row=el("div","brw me"); const nm=el("span","nm"); nm.textContent=Y.name; row.append(el("span","rk",String(d.me.rank)), nm, el("span","okn",(d.me.ok|0)+"/"+(d.me.n|0)), el("b","sc",String(d.me.score|0))); box.append(row); }
+  if(d.me&&!big&&!d.top.some(r=>r.me)) box.append(mk(d.me.rank,{name:Y.name,ok:d.me.ok,n:d.me.n,score:d.me.score}," me"));
 }
-function bWatch(ev,big){ clearInterval(SOLO.bt); const tick=async()=>{ const d=await bGet(ev); if(d){ SOLO.board=d; const box=document.getElementById("yboard"); if(box) bDraw(box,d,big); } }; SOLO.bt=setInterval(tick,6000); return tick; }
+function bWatch(ev,big){ clearInterval(SOLO.bt); SOLO.bev=ev; const tick=async()=>{ const d=await bGet(ev); if(d){ SOLO.board=d; const box=document.getElementById("yboard"); if(box) bDraw(box,d,big); } }; SOLO.bt=setInterval(tick,4000); return tick; }
 function sBoard(w){
   const sn=SOLO.sinov, b=bookById(sn.bid);
   const top=el("header","ytop"); top.append(el("div","brand","<b>Adab School</b><span>Bilim sinovi</span>"), el("span","bchip",esc(b.title))); w.append(top);
@@ -1139,11 +1274,13 @@ function playHw(hw){ sStart("hw", hw.bid, sPick(sDescs(hw.bid,hw.units), HWN, hw
 
 /* ---------- ekranlar ---------- */
 function vSolo(root){
-  clearInterval(SOLO.bt);
+  clearInterval(SOLO.bt); clearInterval(SOLO.lt);
   const w=el("div","solo"); root.append(w);
   if(SOLO.view==="quiz") return sQuiz(w);
   if(SOLO.view==="end") return sEnd(w);
   if(SOLO.view==="board"&&SOLO.sinov&&LIVE) return sBoard(w);
+  if(SOLO.view==="live"&&SOLO.live&&LIVE) return sLive(w);
+  if(SOLO.view==="admin"&&LIVE) return sAdmin(w);
   sHome(w);
 }
 function sHome(w){
@@ -1184,22 +1321,36 @@ function sHome(w){
     x.disabled=!open; x.setAttribute("aria-label",u.n+"-bosqich"+(open?"":", yopiq")); g.append(x); });
   w.append(g, sCta());
   if(SOLO.lock||PUB) return;
+  sLinks(w, bid, false);
+}
+function sLinks(w, bid, open){
+  const D=PACKS[bid].DATA;
   // ustoz uchun: havolalar
-  const det=el("details","card hwmake"); det.append(el("summary",null,"Ustoz uchun: havolalar"));
-  if(SOLO.link) det.open=true;
-  const HB=SOLO.hb||(SOLO.hb={bid, units:[D[0].n]}); if(!PACKS[HB.bid]||!PACKS[HB.bid].DATA){ HB.bid=bid; HB.units=[D[0].n]; }
+  const det=el("details","card hwmake"); det.append(el("summary",null,open?"Kanal va guruh uchun havolalar":"Ustoz uchun: havolalar"));
+  if(SOLO.link||open) det.open=true;
+  const HB=SOLO.hb||(SOLO.hb={bid, units:[D[0].n], lm:10}); if(!PACKS[HB.bid]||!PACKS[HB.bid].DATA){ HB.bid=bid; HB.units=[D[0].n]; }
   const r1=el("div","chips wrap"); sBooks().forEach(x=>r1.append(btn(esc(x.title),"chip"+(HB.bid===x.id?" on":""),()=>{ HB.bid=x.id; HB.units=[PACKS[x.id].DATA[0].n]; SOLO.link=" "; render(); })));
   const r2=el("div","chips wrap"); PACKS[HB.bid].DATA.forEach(u=>r2.append(btn(u.n,"chip"+(HB.units.includes(u.n)?" on":""),()=>{ HB.units=HB.units.includes(u.n)?(HB.units.length>1?HB.units.filter(v=>v!==u.n):HB.units):HB.units.concat(u.n).sort((p,q)=>p-q); SOLO.link=" "; render(); })));
-  det.append(el("p",null,"Kitob va "+bookById(HB.bid).uwP.toLowerCase()+"ni tanlang. Uy vazifasi havolasini ochgan har bir o'quvchiga aynan bir xil "+HWN+" ta savol chiqadi."), r1, r2);
+  const sd=()=>"-s"+(1+Math.floor(Math.random()*6e7)).toString(36);
+  det.append(el("p",null,"1. Kitobni tanlang."), r1);
+  det.append(el("h3","lh","Jonli musobaqa"), el("p",null,"Hamma bir vaqtda boshlaydi, savollar hammaga bir paytda chiqadi ("+LQ+" ta savol, "+Math.round(LQ*LSLOT/60000)+" daqiqa). Oxirida reyting chiqadi. Qachon boshlansin?"));
+  const r4=el("div","chips wrap"); [[5,"5 daqiqadan keyin"],[10,"10 daqiqadan keyin"],[15,"15 daqiqadan keyin"],[30,"30 daqiqadan keyin"],[60,"1 soatdan keyin"]].forEach(x=>r4.append(btn(x[1],"chip"+(HB.lm===x[0]?" on":""),()=>{ HB.lm=x[0]; SOLO.link=" "; render(); })));
+  det.append(r4, btn("Jonli musobaqa havolasi","bt g sm",()=>{ const t=Math.ceil((Date.now()+HB.lm*60000)/60000); HB.lt=t*60000; SOLO.lk="jonli"; SOLO.link=ART_URL+"#jonli-"+HB.bid+sd()+"-t"+t.toString(36); render(); }));
+  det.append(el("h3","lh","Bilim sinovi"), el("p",null,"Har kim o'z vaqtida yechadi, "+SNN+" ta savol butun kitobdan."));
+  const r5=el("div","brow"); r5.append(btn("Har safar yangi variant","bt w sm",()=>{ SOLO.lk="sinov"; SOLO.link=ART_URL+"#sinov-"+HB.bid; render(); }),
+    btn("Hammaga bir xil savol","bt w sm",()=>{ SOLO.lk="sinov"; SOLO.link=ART_URL+"#sinov-"+HB.bid+sd(); render(); })); det.append(r5);
+  det.append(el("h3","lh","O'quvchilar uchun"), el("p",null,"Uy vazifasi uchun "+bookById(HB.bid).uwP.toLowerCase()+"ni tanlang ("+HWN+" ta savol, hammaga bir xil)."), r2);
   const r3=el("div","brow");
-  r3.append(btn("Uy vazifasi havolasi","bt g sm",()=>{ SOLO.lk="uy"; SOLO.link=ART_URL+"#uy-"+HB.bid+"-"+HB.units.join("-")+"-s"+(1+Math.floor(Math.random()*6e7)).toString(36); render(); }),
-    btn("Faqat shu kitobga havola","bt w sm",()=>{ SOLO.lk="kitob"; SOLO.link=ART_URL+"#kitob-"+HB.bid; render(); }),
-    btn("Bilim sinovi (har safar yangi variant)","bt w sm",()=>{ SOLO.lk="sinov"; SOLO.link=ART_URL+"#sinov-"+HB.bid; render(); }),
-    btn("Musobaqa (hammaga bir xil savol)","bt w sm",()=>{ SOLO.lk="sinov"; SOLO.link=ART_URL+"#sinov-"+HB.bid+"-s"+(1+Math.floor(Math.random()*6e7)).toString(36); render(); }));
+  r3.append(btn("Uy vazifasi havolasi","bt w sm",()=>{ SOLO.lk="uy"; SOLO.link=ART_URL+"#uy-"+HB.bid+"-"+HB.units.join("-")+sd(); render(); }),
+    btn("Faqat shu kitobga havola","bt w sm",()=>{ SOLO.lk="kitob"; SOLO.link=ART_URL+"#kitob-"+HB.bid; render(); }));
   det.append(r3);
-  if(SOLO.link&&SOLO.link.trim()){ const hb=bookById(HB.bid), msg=SOLO.lk==="sinov"?hb.title+" bo'yicha bilim sinovi: "+SNN+" ta savol, 5 daqiqa. Natijangizni izohlarda yozing:\n"+SOLO.link:SOLO.lk==="kitob"?hb.title+": yakka o'yin. Bosqichlar, kunlik vazifa va xatolarni takrorlash:\n"+SOLO.link:"Uy vazifasi: "+hb.title+", "+rangeText(HB.units)+"-"+hb.uw+". "+HWN+" ta savol. O'ynab, natijangizni shu guruhga yuboring:\n"+SOLO.link;
-    const ta=el("textarea","linkbox"); ta.readOnly=true; ta.rows=4; ta.value=msg; ta.id="ylink"; ta.setAttribute("aria-label","Guruhga yuboriladigan matn");
-    det.append(ta, btn("Nusxa olish","bt w sm",()=>copyText(msg,"Nusxalandi. Guruhga tashlang"))); }
+  if(SOLO.link&&SOLO.link.trim()){ const hb=bookById(HB.bid), hm=t=>{ const d=new Date(t); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); };
+    const msg=SOLO.lk==="jonli"?"Bugun soat "+hm(HB.lt)+" da "+hb.title+" bo'yicha jonli musobaqa! "+LQ+" ta savol, hammaga bir vaqtda. Oldinroq kirib ismingizni yozing:\n"+SOLO.link
+      :SOLO.lk==="sinov"?hb.title+" bo'yicha bilim sinovi: "+SNN+" ta savol, 5 daqiqa. Oxirida reytingdagi o'rningizni ko'rasiz:\n"+SOLO.link
+      :SOLO.lk==="kitob"?hb.title+": yakka o'yin. Bosqichlar, kunlik vazifa va xatolarni takrorlash:\n"+SOLO.link
+      :"Uy vazifasi: "+hb.title+", "+rangeText(HB.units)+"-"+hb.uw+". "+HWN+" ta savol. O'ynab, natijangizni shu guruhga yuboring:\n"+SOLO.link;
+    const ta=el("textarea","linkbox"); ta.readOnly=true; ta.rows=4; ta.value=msg; ta.id="ylink"; ta.setAttribute("aria-label","Kanalga yuboriladigan matn");
+    det.append(el("h3","lh","Tayyor matn"), ta, btn("Nusxa olish","bt g sm",()=>copyText(msg,"Nusxalandi. Kanalga tashlang"))); }
   w.append(det);
 }
 const SHAPES=['<path d="M12 4l9 16H3z"/>','<path d="M12 3l9 9-9 9-9-9z"/>','<circle cx="12" cy="12" r="9"/>','<rect x="4" y="4" width="16" height="16" rx="2"/>'];
@@ -1272,6 +1423,8 @@ function routeHash(){
   let h=""; try{ h=decodeURIComponent((location.hash||"").slice(1)); }catch(e){}
   if(h==="yakka"){ APP.view="solo"; SOLO.view="home"; return true; }
   if(h.slice(0,6)==="kitob-"){ const id=h.slice(6); if(sBooks().some(b=>b.id===id)&&PACKS[id]&&PACKS[id].DATA){ SOLO.lock=id; SOLO.hw=null; SOLO.sinov=null; Y.book=id; APP.view="solo"; SOLO.view="home"; return true; } return false; }
+  if(LIVE&&h==="admin"){ SOLO.ast=null; APP.view="solo"; SOLO.view="admin"; return true; }
+  if(LIVE){ const lv=parseLive(h.slice(0,8)==="reyting-"?h.slice(8):h); if(lv){ SOLO.live=lv; SOLO.sinov=null; SOLO.hw=null; SOLO.lock=lv.bid; Y.book=lv.bid; SOLO.board=null; APP.view="solo"; SOLO.view="live"; return true; } }
   if(LIVE&&h.slice(0,8)==="reyting-"){ const sb=parseSinov(h.slice(8)); if(sb){ SOLO.sinov=sb; SOLO.hw=null; SOLO.lock=sb.bid; Y.book=sb.bid; SOLO.board=null; APP.view="solo"; SOLO.view="board"; return true; } return false; }
   const sn=parseSinov(h); if(sn){ SOLO.sinov=sn; SOLO.hw=null; SOLO.lock=sn.bid; Y.book=sn.bid; APP.view="solo"; SOLO.view="home"; return true; }
   const hw=parseHw(h); if(hw){ SOLO.hw=hw; SOLO.sinov=null; SOLO.lock=hw.bid; Y.book=hw.bid; APP.view="solo"; SOLO.view="home"; return true; }
