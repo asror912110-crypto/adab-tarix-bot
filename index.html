@@ -1163,10 +1163,40 @@ function sResults(w){
       btn("Excel uchun yuklab olish","bt w sm",function(){ get(e.ev,function(rows){ var q=function(v){ return '"'+String(v).replace(/"/g,'""')+'"'; };
         var csv="\ufeff"+["O'rin","Ism","To'g'ri","Savollar","Ball","Javob vaqti (s)"].map(q).join(";")+"\r\n"+rows.map(function(r,i){ return [i+1,r.name,r.ok,r.n,r.score,r.secs].map(q).join(";"); }).join("\r\n");
         var a0=document.createElement("a"); a0.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})); a0.download="natijalar-"+e.ev.replace(/[^a-z0-9-]/g,"-")+".csv"; document.body.append(a0); a0.click(); a0.remove(); }); }));
+    bs.append(btn("Rasmni nusxalash","bt w sm",function(){ get(e.ev,function(rows){ rImage(inf,rows).then(function(bl){ rCopy(bl,e.ev); }); }); }),
+      btn("Rasmni yuklab olish","bt w sm",function(){ get(e.ev,function(rows){ rImage(inf,rows).then(function(bl){ rSave(bl,e.ev); toast("Rasm yuklab olindi"); }); }); }));
     if(inf.view) bs.append(btn("Reytingni ochish","bt w sm",function(){ location.hash=inf.view; }));
     row.append(tx,bs); c.append(row); });
   c.append(btn("Yangilash","lnk",function(){ SOLO.aev=null; render(); }));
   w.append(c);
+}
+
+/* ---------- natija rasmi (kanal uchun) ---------- */
+function rSave(bl,key){ var a0=document.createElement("a"); a0.href=URL.createObjectURL(bl); a0.download="reyting-"+key.replace(/[^a-z0-9-]/g,"-")+".png"; document.body.append(a0); a0.click(); a0.remove(); }
+function rCopy(bl,key){ try{ if(navigator.clipboard&&window.ClipboardItem){ navigator.clipboard.write([new ClipboardItem({"image/png":bl})]).then(function(){ toast("Rasm nusxalandi. Kanalga qo'ying"); },function(){ rSave(bl,key); toast("Nusxalab bo'lmadi, rasm yuklab olindi"); }); return; } }catch(e){} rSave(bl,key); toast("Nusxalab bo'lmadi, rasm yuklab olindi"); }
+async function rImage(inf,rows){
+  var MAX=15, top=rows.slice(0,MAX), W=1080, RH=84, H=372+top.length*RH+(rows.length>MAX?70:0)+150, F='"Nunito",system-ui,sans-serif';
+  try{ await Promise.all([document.fonts.load("900 40px Nunito"),document.fonts.load("800 40px Nunito")]); }catch(e){}
+  var cv=document.createElement("canvas"); cv.width=W; cv.height=H; var c=cv.getContext("2d");
+  var g=c.createLinearGradient(0,0,W,H); g.addColorStop(0,"#1B3DE8"); g.addColorStop(1,"#3F62FF"); c.fillStyle=g; c.fillRect(0,0,W,H);
+  var rr=function(x,y,w,h,r){ c.beginPath(); c.roundRect(x,y,w,h,r); c.fill(); };
+  var fit=function(t,max){ t=String(t); if(c.measureText(t).width<=max) return t; while(t.length>1&&c.measureText(t+"…").width>max) t=t.slice(0,-1); return t+"…"; };
+  c.fillStyle="#fff"; rr(64,56,92,92,26);
+  await new Promise(function(res){ var im=new Image(); im.onload=function(){ c.drawImage(im,76,68,68,68); res(); }; im.onerror=res; im.src=LOGO; });
+  c.textBaseline="middle"; c.fillStyle="#fff"; c.font="900 44px "+F; c.fillText("Adab School",180,104);
+  c.font="900 64px "+F; c.fillText(fit(inf.t,W-128),64,222);
+  c.globalAlpha=.9; c.font="800 34px "+F; c.fillText((inf.s?inf.s+" · ":"")+rows.length+" ishtirokchi",64,290); c.globalAlpha=1;
+  var y0=340, ch=top.length*RH+48+(rows.length>MAX?70:0); c.fillStyle="#fff"; rr(40,y0,W-80,ch,40);
+  top.forEach(function(r,i){ var y=y0+24+i*RH, m=y+RH/2;
+    if(i){ c.fillStyle="#DCE3F8"; c.fillRect(80,y,W-160,2); }
+    c.fillStyle=i===0?"#FFC61A":i<3?"#FFF6D6":"#EEF2FF"; rr(80,m-28,56,56,16);
+    c.fillStyle=i===0?"#0A2160":i<3?"#7A5600":"#4F5F8E"; c.font="900 28px "+F; c.textAlign="center"; c.fillText(String(i+1),108,m+1);
+    c.textAlign="right"; c.fillStyle="#4F5F8E"; c.font="800 28px "+F; c.fillText(String(r.score),W-80,m+1);
+    c.fillStyle="#0A2160"; c.font="900 36px "+F; c.fillText(r.ok+"/"+r.n,W-220,m+1);
+    c.textAlign="left"; c.font="800 36px "+F; c.fillText(fit(r.name,W-220-150-170),160,m+1); });
+  if(rows.length>MAX){ c.fillStyle="#4F5F8E"; c.font="800 28px "+F; c.textAlign="center"; c.fillText("va yana "+(rows.length-MAX)+" ishtirokchi",W/2,y0+24+top.length*RH+36); c.textAlign="left"; }
+  c.fillStyle="#fff"; c.globalAlpha=.92; c.font="800 30px "+F; c.textAlign="center"; c.fillText("Arab tili o'quv markazi · Beshariq va Furqat",W/2,H-92); c.font="800 26px "+F; c.globalAlpha=.75; c.fillText(location.host,W/2,H-48); c.globalAlpha=1;
+  return await new Promise(function(res){ cv.toBlob(res,"image/png"); });
 }
 
 /* ================= YAKKA O'YIN (uyda, telefonda) ================= */
