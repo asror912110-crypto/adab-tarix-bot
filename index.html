@@ -385,6 +385,12 @@ body.yk::before,body.yk::after{display:none}
 .yk .solo form .bt{align-self:flex-start;margin-top:8px}
 .yk .brandw{display:flex;align-items:center;gap:10px;min-width:0}
 .yk .blogo{flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:#fff;padding:5px;box-shadow:var(--sh-card)}
+.yk .resl{display:flex;flex-direction:column;gap:6px}
+.yk .resl h2{font:900 18px/1.3 var(--f-ui)}
+.yk .rrow{display:flex;flex-direction:column;gap:10px;padding:14px 0;border-top:1px solid var(--line)}
+.yk .rtx{display:flex;flex-direction:column}
+.yk .rtx b{font:800 15px/1.3 var(--f-ui)}
+.yk .rtx span{font:700 13px/1.35 var(--f-ui);color:var(--muted)}
 
 </style>
 </head>
@@ -1127,7 +1133,7 @@ function sAdmin(w){
   if(A0.ok){
     var c=el("section","card hwc plain"); c.append(el("h2",null,"Boshqaruvga kirgansiz"), el("p",null,"Endi shu brauzerda reyting ekranlarida har ism yonida o'chirish belgisi chiqadi. Quyida kanal uchun havolalar yaratiladi."));
     c.append(btn("Chiqish","bt w sm",function(){ Y.adm=null; ysave(); SOLO.ast=null; render(); })); w.append(c);
-    sLinks(w, Y.book, true); return; }
+    sResults(w); sLinks(w, Y.book, true); return; }
   var f=el("form","card hwc plain"), setup=!A0.set, er=el("p","msg no",SOLO.aerr||"");
   f.append(el("h2",null,setup?"Boshqaruv parolini o'rnating":"Boshqaruvga kirish"), el("p",null,setup?"Bu parol bilan reytingdan nomaqbul ismlarni o'chirasiz va musobaqa havolalarini yaratasiz. Kamida 8 belgi. Parolni faqat o'zingiz biling.":"Parolni kiriting."));
   var l1=el("label",null,"Parol"); l1.htmlFor="yadm1"; var p1=el("input"); p1.id="yadm1"; p1.type="password"; p1.autocomplete=setup?"new-password":"current-password"; p1.minLength=8; f.append(l1,p1);
@@ -1138,6 +1144,29 @@ function sAdmin(w){
     sb.disabled=true; aCall(setup?"setup":"login",{pw:pw}).then(function(d){ if(d.token){ Y.adm=d.token; ysave(); SOLO.aerr=""; SOLO.ast=null; render(); return; }
       SOLO.aerr=d.err==="wrong"?"Parol noto'g'ri.":d.err==="locked"?"Juda ko'p urinish. Bir soatdan keyin qayta urinib ko'ring.":d.err==="set"?"Parol allaqachon o'rnatilgan. Sahifani yangilang.":"Bajarilmadi. Qayta urinib ko'ring."; SOLO.ast=null; render(); }); };
   w.append(f);
+}
+
+function evInfo(key){ var p=key.split("@"), h=p[0], q=h.split("-"), b=bookById(q[1]), t=b?b.title:q[1];
+  if(q[0]==="jonli"){ var d=new Date(parseInt(q[3].slice(1),36)*60000); return {t:t+" · jonli musobaqa", s:String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+d.getFullYear()+", "+lHM(d.getTime()), view:"reyting-"+h}; }
+  if(p[1]) return {t:t+" · bilim sinovi (kunlik)", s:p[1].split("-").reverse().join("."), view:null};
+  return {t:t+" · bilim sinovi (bir xil savol)", s:"", view:"reyting-"+h}; }
+function sResults(w){
+  var c=el("section","card resl"); c.append(el("h2",null,"Natijalar"));
+  var E=SOLO.aev;
+  if(!E){ c.append(el("p","bnote","Yuklanmoqda…")); w.append(c); aCall("events",{}).then(function(d){ SOLO.aev=d.events||[]; if(d.status===401){ Y.adm=null; ysave(); SOLO.ast=null; } if(SOLO.view==="admin") render(); }); return; }
+  if(!E.length){ c.append(el("p","bnote","Hali natija yo'q. Musobaqa yoki sinov o'tkazilgach shu yerda chiqadi.")); w.append(c); return; }
+  c.append(el("p","bnote","Oxirgi musobaqa va sinovlar. Ro'yxatni kanalga tashlash uchun nusxalang yoki Excel uchun yuklab oling."));
+  var get=function(key,then){ aCall("rows",{key:key}).then(function(d){ if(!d.rows){ toast("Yuklanmadi"); return; } then(d.rows); }); };
+  E.forEach(function(e){ var inf=evInfo(e.ev), row=el("div","rrow"), tx=el("div","rtx"); var b1=el("b"); b1.textContent=inf.t; var s1=el("span"); s1.textContent=(inf.s?inf.s+" · ":"")+e.total+" ishtirokchi"; tx.append(b1,s1);
+    var bs=el("div","brow");
+    bs.append(btn("Ro'yxatni nusxalash","bt g sm",function(){ get(e.ev,function(rows){ var txt=inf.t+(inf.s?" ("+inf.s+")":"")+"\n"+rows.length+" ishtirokchi\n\n"+rows.map(function(r,i){ return (i+1)+". "+r.name+" — "+r.ok+"/"+r.n+" ("+r.score+" ball)"; }).join("\n"); copyText(txt,"Nusxalandi. Kanalga tashlang"); }); }),
+      btn("Excel uchun yuklab olish","bt w sm",function(){ get(e.ev,function(rows){ var q=function(v){ return '"'+String(v).replace(/"/g,'""')+'"'; };
+        var csv="\ufeff"+["O'rin","Ism","To'g'ri","Savollar","Ball","Javob vaqti (s)"].map(q).join(";")+"\r\n"+rows.map(function(r,i){ return [i+1,r.name,r.ok,r.n,r.score,r.secs].map(q).join(";"); }).join("\r\n");
+        var a0=document.createElement("a"); a0.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})); a0.download="natijalar-"+e.ev.replace(/[^a-z0-9-]/g,"-")+".csv"; document.body.append(a0); a0.click(); a0.remove(); }); }));
+    if(inf.view) bs.append(btn("Reytingni ochish","bt w sm",function(){ location.hash=inf.view; }));
+    row.append(tx,bs); c.append(row); });
+  c.append(btn("Yangilash","lnk",function(){ SOLO.aev=null; render(); }));
+  w.append(c);
 }
 
 /* ================= YAKKA O'YIN (uyda, telefonda) ================= */
@@ -1429,7 +1458,7 @@ function routeHash(){
   let h=""; try{ h=decodeURIComponent((location.hash||"").slice(1)); }catch(e){}
   if(h==="yakka"){ APP.view="solo"; SOLO.view="home"; return true; }
   if(h.slice(0,6)==="kitob-"){ const id=h.slice(6); if(sBooks().some(b=>b.id===id)&&PACKS[id]&&PACKS[id].DATA){ SOLO.lock=id; SOLO.hw=null; SOLO.sinov=null; Y.book=id; APP.view="solo"; SOLO.view="home"; return true; } return false; }
-  if(LIVE&&h==="admin"){ SOLO.ast=null; APP.view="solo"; SOLO.view="admin"; return true; }
+  if(LIVE&&h==="admin"){ SOLO.ast=null; SOLO.aev=null; APP.view="solo"; SOLO.view="admin"; return true; }
   if(LIVE){ const lv=parseLive(h.slice(0,8)==="reyting-"?h.slice(8):h); if(lv){ SOLO.live=lv; SOLO.sinov=null; SOLO.hw=null; SOLO.lock=lv.bid; Y.book=lv.bid; SOLO.board=null; APP.view="solo"; SOLO.view="live"; return true; } }
   if(LIVE&&h.slice(0,8)==="reyting-"){ const sb=parseSinov(h.slice(8)); if(sb){ SOLO.sinov=sb; SOLO.hw=null; SOLO.lock=sb.bid; Y.book=sb.bid; SOLO.board=null; APP.view="solo"; SOLO.view="board"; return true; } return false; }
   const sn=parseSinov(h); if(sn){ SOLO.sinov=sn; SOLO.hw=null; SOLO.lock=sn.bid; Y.book=sn.bid; APP.view="solo"; SOLO.view="home"; return true; }

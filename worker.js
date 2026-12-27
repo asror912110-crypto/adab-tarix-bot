@@ -85,6 +85,15 @@ async function admin(env, req, path) {
     return json({ token: await newSession(env) });
   }
   if (!(await isAdmin(env, req))) return json({ err: "auth" }, 401);
+  if (path === "events") {
+    const r = await env.DB.prepare("SELECT ev, COUNT(*) total, MAX(ts) last FROM scores GROUP BY ev ORDER BY last DESC LIMIT 60").all();
+    return json({ events: r.results });
+  }
+  if (path === "rows") {
+    if (typeof b.key !== "string" || !/^[a-z0-9@-]{5,60}$/.test(b.key)) return json({ err: "bad" }, 400);
+    const r = await env.DB.prepare("SELECT name,ok,n,score,secs,ts FROM scores WHERE ev=?1 ORDER BY ok DESC, score DESC, ts ASC LIMIT 5000").bind(b.key).all();
+    return json({ rows: r.results });
+  }
   if (typeof b.ev !== "string" || !EV.test(b.ev)) return json({ err: "bad" }, 400);
   const key = evKey(b.ev);
   if (path === "del") {
