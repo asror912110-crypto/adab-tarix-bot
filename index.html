@@ -632,6 +632,49 @@ body.yk{background:radial-gradient(1100px 560px at 8% -12%,color-mix(in srgb,var
 .yk .opts.aro .ot .ar{line-height:1.7}
 .yk .stage .sb b .ar{font-size:21px}
 
+/* ===== Fon va tugma ranglari: oq fonda ham tugma to'liq ko'rinsin ===== */
+body.yk{--btn:#E4EBFF;--btn-ink:#12297F;--btn-line:#BCCBFA;--btn-sh:#A9BAF0;--field:#F6F8FF}
+body[data-pal="kok"]{--bg:#DDE6FF;--line:#CBD7F8;--muted:#435380;--blue-bg:#D6E1FF;
+  --sh-card:0 1px 0 rgba(27,61,232,.10),0 10px 26px rgba(20,45,160,.12)}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) body.yk{--btn:#22347E;--btn-ink:#E6ECFF;--btn-line:#3B50A8;--btn-sh:#0A1440;--field:#0B1640} }
+:root[data-theme="dark"] body.yk{--btn:#22347E;--btn-ink:#E6ECFF;--btn-line:#3B50A8;--btn-sh:#0A1440;--field:#0B1640}
+body.yk{background:radial-gradient(1200px 620px at 0% -10%,color-mix(in srgb,var(--primary) 26%,transparent),transparent 64%),radial-gradient(1000px 620px at 105% 110%,color-mix(in srgb,#27B7C9 22%,transparent),transparent 62%),var(--bg);background-attachment:fixed}
+.hd main button,.gd button,.hd .btnlike,.yk .solo .bt.w{background:var(--btn);color:var(--btn-ink);box-shadow:inset 0 0 0 1.5px var(--btn-line),0 4px 0 var(--btn-sh)}
+.hd main button:hover:not(:disabled):not(.on):not(.gold):not(.danger),.yk .solo .bt.w:hover{filter:brightness(1.04)}
+.hd main button:active:not(:disabled),.yk .solo .bt.w:active{box-shadow:inset 0 0 0 1.5px var(--btn-line),0 1px 0 var(--btn-sh)}
+.hd main button.on{background:var(--tile);color:#fff;box-shadow:0 4px 0 var(--tile-sh)}
+.hd main .hubnav button{background:transparent;box-shadow:none;color:var(--muted)}
+.hd main .hubnav button.on{background:var(--primary);color:#fff;box-shadow:none}
+.hd main input,.hd main select,.hd main textarea,.gd input,.gd select,.gd textarea,.yk .solo input,.yk .linkbox{background:var(--field);border-color:var(--btn-line)}
+.gd .tbtn{box-shadow:0 .22em 0 var(--btn-sh)}
+.gd .les,.gd .team,.gd nav,.hd .hrow,.hd .book,.hd .stat,.hd .gcard,.hd .recent{border-color:transparent}
+.yk .stages .stage.locked,.yk .solo .stage.locked{border-color:var(--btn-line);background:color-mix(in srgb,var(--card) 45%,transparent)}
+/* o'yinni sozlash */
+.hd .setup:not(.gform){background:transparent;box-shadow:none;padding:0;border-radius:0;gap:16px;width:min(980px,100%)}
+.hd .hero.sh{flex-direction:column;align-items:flex-start;gap:14px;padding:22px 26px}
+.hd .setup .hero.sh h1{color:#fff;font-size:32px}
+.hd .hero.sh .dht{flex:none}
+.hd .hero.sh p{color:#fff;opacity:.92;margin:0;font:600 15px/1.45 var(--f-ui)}
+.hd main .hero.sh .back{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.hd .ssec{display:flex;flex-direction:column;gap:14px;padding:20px 22px}
+.hd .ssec h2{font-size:19px;line-height:1.25}
+.hd .ugrid button{min-width:48px;padding:0 12px}
+.hd .hint.picked{background:var(--blue-bg);color:var(--blue-ink);border-radius:14px;padding:10px 14px;max-width:none}
+.hd .slot{background:color-mix(in srgb,var(--tc) 14%,var(--card));border-left:0;border-top:6px solid var(--tc);border-radius:18px;padding:16px}
+.hd .slot label{color:var(--ink);opacity:.8}
+.hd .rdet{background:transparent;box-shadow:none;padding:0}
+.hd .rdet .rules{margin-top:10px}
+.hd .recent details{background:var(--blue-bg);box-shadow:none}
+.hd .gobar{position:sticky;bottom:0;z-index:2;background:var(--card);border-radius:99px;padding:12px;box-shadow:var(--sh-up);align-self:center}
+.hd main .gobar button{min-height:54px;padding:0 40px;font-size:18px}
+@media(max-width:600px){.hd .setup .hero.sh h1{font-size:25px}.hd .ssec{padding:16px}.hd .pill>span{min-width:100%}}
+.gd .team{border-left-color:var(--tc)}
+.gd .team.turn{border-color:var(--primary);border-left-color:var(--tc)}
+.gd .tiles button,.gd .lineb span{line-height:2.05;padding:.1em .5em 0}
+.gd .a{padding-top:.7em}
+.gd .a .ar,.gd .a.ar{line-height:2}
+@media(max-width:700px){.hd .gobar{position:static}}
+
 </style>
 </head>
 <body>
@@ -850,28 +893,30 @@ function teamButtons(label, fn, cls){ const r=el("div","row"); S.teams.forEach((
 /* ---------- 0. Tayyorgarlik ---------- */
 function gSetup(root){
   const w=el("div","setup"); root.append(w);
-  const tb=el("div","row"); tb.style.justifyContent="flex-start"; tb.append(btn("← Markaz","",goHome)); w.append(tb);
-  w.append(el("h1",null,esc(BOOK.title)+" · Arab tili ligasi"),
-    el("p","hint",esc(BOOK.sub)+(BOOK.fixed&&!BOOK.dyn?" · "+LES.length+" mavzu":" · "+DATA.length+" "+BOOK.uw)+". Guruhni tanlang — jamoalar o'zi to'ladi."));
+  const hr=el("section","hero sh"), ht=el("div","dht");
+  ht.append(el("span","yorliq",esc(BOOK.sub)), el("h1",null,esc(BOOK.title)+" · Arab tili ligasi"), el("p",null,(BOOK.fixed&&!BOOK.dyn?LES.length+" ta mavzu":DATA.length+" ta "+BOOK.uw)+". Guruhni tanlasangiz, jamoalar o'zi to'ladi."));
+  hr.append(btn("← Markaz","back",goHome), ht); w.append(hr);
+  const sec=t=>{ const c=el("section","card ssec"); c.append(el("h2",null,t)); w.append(c); return c; };
+  const s1=sec("Guruh va jamoalar");
   const gr=el("div","row pill"); gr.append(el("span",null,"Guruh:"));
   const gs=el("select"); gs.setAttribute("aria-label","Guruh"); gs.append(opt("","— guruhsiz —")); M.groups.forEach(g=>gs.append(opt(g.id,g.name+(g.book&&g.book!==BOOK.id&&bookById(g.book)?" ("+bookById(g.book).title+")":""))));
   gs.value=D.gid; gs.onchange=()=>{ D.gid=gs.value; applyGroup(D.gid); render(); };
   gr.append(gs, btn("+ Yangi guruh","",()=>{ APP.view="groups"; APP.edit="new"; APP.back=BOOK.id; render(); }));
-  w.append(gr);
+  s1.append(gr);
   const cnt=el("div","row pill"); cnt.append(el("span",null,"Jamoalar soni:"));
-  [2,3,4].forEach(n=>cnt.append(btn(n,D.n===n?"on":"",()=>{D.n=n;render();}))); w.append(cnt);
+  [2,3,4].forEach(n=>cnt.append(btn(n,D.n===n?"on":"",()=>{D.n=n;render();}))); s1.append(cnt);
   if(!BOOK.fixed||BOOK.dyn){
-    const P=PACKS[BOOK.id], same=(x,y)=>x.length===y.length&&x.every(v=>y.includes(v));
-    const up=el("div","row pill"); up.append(el("span",null,BOOK.uwP+":"));
-    P.presets.forEach(([t,u])=>up.append(btn(t,same(D.units,u)?"on":"",()=>{D.units=[...u];render();}))); w.append(up);
-    const ub=el("div","row pill");
+    const s2=sec(BOOK.uwP), P=PACKS[BOOK.id], same=(x,y)=>x.length===y.length&&x.every(v=>y.includes(v));
+    const up=el("div","row pill"); up.append(el("span",null,"Tez tanlash:"));
+    P.presets.forEach(([t,u])=>up.append(btn(t,same(D.units,u)?"on":"",()=>{D.units=[...u];render();}))); s2.append(up);
+    const ub=el("div","row pill ugrid"); ub.append(el("span",null,"Alohida:"));
     DATA.forEach(u=>{ const b=btn(u.n,D.units.includes(u.n)?"on":"",()=>{ if(D.units.includes(u.n)){ if(D.units.length>1) D.units=D.units.filter(x=>x!==u.n); } else D.units=D.units.concat(u.n).sort((x,y)=>x-y); render(); }); b.title=u.t; ub.append(b); });
     const su=DATA.filter(u=>D.units.includes(u.n));
     const keys=BOOK.dyn?fonKeys(su):su.flatMap(u=>u.w.map(x=>"w:"+x[0]).concat(u.p.map(x=>"p:"+x[0]),(GRAM[u.n]||{q:[]}).q.map(x=>"q:"+x[2]),(GRAM[u.n]||{t:[]}).t.map(x=>"t:"+x[1]))).concat(yasashList(su,Math.max(...D.units)).map(y=>y[0]));
     const fresh=keys.filter(k=>!SEEN[k]).length;
-    w.append(ub, el("p","hint","Tanlangan: "+rangeText(D.units)+"-"+BOOK.uw+" · "+esc(su.map(u=>u.t).join(", "))),
+    s2.append(ub, el("p","hint picked","Tanlangan: "+rangeText(D.units)+"-"+BOOK.uw+" · "+esc(su.map(u=>u.t).join(", "))),
       el("p","hint","Savollar bazasi: "+keys.length+" ta · hali chiqmagan: "+fresh+" ta. Har o'yinda avval chiqmaganlari olinadi."));
-    if(fresh<keys.length) w.append(btn("Savollar tarixini tozalash","",()=>{ if(!confirmReset){ confirmReset=true; toast("Yana bir marta bosing — tarix tozalanadi"); setTimeout(()=>confirmReset=false,4000); return; } SEEN={}; try{ localStorage.removeItem(SEENKEY); }catch(e){} confirmReset=false; render(); }));
+    if(fresh<keys.length) s2.append(btn("Savollar tarixini tozalash","",()=>{ if(!confirmReset){ confirmReset=true; toast("Yana bir marta bosing: tarix tozalanadi"); setTimeout(()=>confirmReset=false,4000); return; } SEEN={}; try{ localStorage.removeItem(SEENKEY); }catch(e){} confirmReset=false; render(); }));
   }
   const slots=el("div","slots");
   for(let i=0;i<D.n;i++){ const s=el("div","slot"); s.style.setProperty("--tc",COLORS[i]);
@@ -881,17 +926,17 @@ function gSetup(root){
     const pl=el("label",null,"O'yinchilar (har qatorga bitta ism)"); pl.htmlFor="pl"+i;
     const ta=el("textarea"); ta.id="pl"+i; ta.value=D.t[i].players; ta.placeholder="Ali\nZaynab\nUmar"; ta.oninput=()=>{D.t[i].players=ta.value;};
     s.append(lab,inp,el("label",null,"Belgi (bosib almashtiring)"),emb,pl,ta); slots.append(s); }
-  w.append(slots);
-  const sz=el("div","row pill"); sz.append(el("span",null,"Tasodifiy o'yinchi tanlash:"), btn("yoniq",D.pick?"on":"",()=>{D.pick=true;render();}), btn("o'chiq",D.pick?"":"on",()=>{D.pick=false;render();}));
-  sz.append(el("span",null,"· Dars vaqti:")); [60,80,100,120].forEach(m=>sz.append(btn(m+" daq",D.mins===m?"on":"",()=>{D.mins=m;render();}))); w.append(sz);
+  sec("Jamoalar tarkibi").append(slots);
+  const s4=sec("O'yin sozlamalari"), sz=el("div","row pill"), sm=el("div","row pill"); sz.append(el("span",null,"Tasodifiy o'yinchi:"), btn("yoniq",D.pick?"on":"",()=>{D.pick=true;render();}), btn("o'chiq",D.pick?"":"on",()=>{D.pick=false;render();}));
+  sm.append(el("span",null,"Dars vaqti:")); [60,80,100,120].forEach(m=>sm.append(btn(m+" daq",D.mins===m?"on":"",()=>{D.mins=m;render();}))); s4.append(sz,sm);
   const rules=el("ul","rules");
   ["<b>Jarima:</b> ruxsatsiz gapirgan jamoaga sariq kartochka, −"+FINE+" ball. Uchinchi sariq — qizil: jamoa keyingi navbatini o'tkazib yuboradi.",
    "<b>Rag'bat:</b> jamoadoshiga yordam bergan yoki chiroyli javob aytgan jamoaga +"+BONUS+".",
    "<b>Tasodifiy o'yinchi:</b> ismlar kiritilsa, har savolda kim javob berishini o'yin tanlaydi. Hamma bir martadan chiqmaguncha ism takrorlanmaydi.",
    "<b>Vaqt:</b> tepada umumiy soat yuradi, har bosqich tugmasida tavsiya etilgan daqiqa yozilgan. Bosqichni oxirigacha o'ynash shart emas.",
    "<b>Natija:</b> «Yakun» bosqichiga yetganda o'yin natijasi «Natijalar» bo'limiga o'zi yoziladi."].forEach(h=>rules.append(el("li",null,h)));
-  w.append(rules);
-  const go=el("div","row"); go.append(btn("O'yinni boshlash","gold",()=>{
+  const rd=el("details","rdet"); rd.append(el("summary",null,"O'yin qoidalari"), rules); s4.append(rd);
+  const go=el("div","row gobar"); go.append(btn("O'yinni boshlash","gold",()=>{
     let seed=0;
     if(BOOK.dyn){ seed=1+Math.floor(Math.random()*2147483000); buildFon(D.units, seed); markSeen(); } else if(BOOK.fixed) fixedPack(); else { seed=1+Math.floor(Math.random()*2147483000); build(D.units, seed); markSeen(); }
     const g=M.groups.find(x=>x.id===D.gid);
