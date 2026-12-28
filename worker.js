@@ -123,7 +123,7 @@ export default {
           return json(await board(env, key, b.pid));
         }
         if (!int(b.n, 1, 30) || !int(b.ok, 0, b.n) || !int(b.score, 0, b.ok * 1100) || !int(b.secs, 0, 3600)) return json({ err: "bad" }, 400);
-        if (t0 && (b.n !== LQ || now < t0 + SLOT || now > t0 + LQ * SLOT + 300_000)) return json({ err: "closed" }, 409);
+        if (t0 && (b.n !== LQ || now < t0 + SLOT || now > t0 + LQ * SLOT + 1_800_000)) return json({ err: "closed" }, 409);
         const cnt = await env.DB.prepare("SELECT COUNT(*) c FROM scores WHERE ev=?1").bind(key).first();
         if (cnt.c < 5000) {
           const daily = key !== b.ev;

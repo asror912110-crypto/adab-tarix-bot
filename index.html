@@ -396,6 +396,7 @@ body.yk::before,body.yk::after{display:none}
 .yk .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
 .yk .rfig{display:flex;flex-direction:column;gap:10px}
 .yk .rfig img{width:100%;height:auto;border-radius:12px;display:block}
+.yk .solo #yresend[hidden],.yk .solo #ypost[hidden]{display:none}
 
 /* ===== O'yinlar markazi: Uslub D (ustoz paneli) ===== */
 body.hd{--chalk:var(--ink);--dim:var(--muted);--panel:var(--card);--amber:var(--primary);--amber-ink:#fff;--turf-deep:var(--card);--f:var(--f-ui);--f-d:var(--f-ui);--ok:var(--green-ink);--bad:var(--red-ink);
@@ -1363,7 +1364,7 @@ function lLobby(w,L,st,b){
   var c=el("section","card hwc plain");
   if(st.joined){ var h=el("h2"); h.textContent="Tayyorsiz, "+(Y.name.trim()||"ishtirokchi")+"!"; c.append(h, el("p",null,"Sahifani yopmang. Vaqt kelganda savollar o'zi boshlanadi.")); }
   else { var lab=el("label",null,"Ismingiz"); lab.htmlFor="yname"; var inp=el("input"); inp.id="yname"; inp.maxLength=24; inp.placeholder="Ism Familiya"; inp.autocomplete="name"; inp.value=Y.name; inp.oninput=function(){ Y.name=inp.value; ysave(); };
-    c.append(lab, inp, btn(started?"Hozir qo'shilish":"Qo'shilish","bt g",function(){ if(!Y.name.trim()){ toast("Avval ismingizni yozing"); inp.focus(); return; }
+    c.append(lab, inp, btn(started?"Hozir qo'shilish":"Qo'shilish","bt g",function(){ if(!nameOk()){ toast("Ismingizni to'liq yozing (kamida 3 harf)"); inp.focus(); return; }
       if(!Y.pid) Y.pid=Math.random().toString(36).slice(2,12)+Date.now().toString(36);
       st.joined=true; ysave(); bSend("/api/join",{ev:L.hash,pid:Y.pid,name:Y.name.trim().slice(0,24)}); render(); }),
       el("p","bnote",started?"Musobaqa boshlangan: o'tib ketgan savollar xato hisoblanadi.":"Ismingiz va natijangiz reytingda hammaga ko'rinadi.")); }
@@ -1398,16 +1399,21 @@ function lQ(w,L,st,b){
 }
 function lDone(w,L,st,b){
   lTop(w,b);
-  var late=lnow()>L.start+LQ*LSLOT+300000, res=st.joined?lScore(st):null;
-  if(st.joined&&!st.posted&&!late&&!SOLO.lposting){ SOLO.lposting=true; SOLO.board=null;
-    bSend("/api/score",{ev:L.hash,pid:Y.pid,name:Y.name.trim().slice(0,24)||"Ishtirokchi",score:res.s,ok:res.ok,n:LQ,secs:res.secs}).then(function(d){ SOLO.lposting=false;
-      if(d&&!d.err){ st.posted=true; ysave(); } }); }
+  var late=lnow()>L.start+LQ*LSLOT+1800000, res=st.joined?lScore(st):null;
+  var ps=el("p","msg"); ps.id="ypost"; ps.setAttribute("aria-live","polite");
+  var say=function(t,cls){ var x=document.getElementById("ypost")||ps; x.textContent=t; x.className="msg "+(cls||""); x.hidden=!t; };
+  var send=function(){ if(SOLO.lposting) return; SOLO.lposting=true; var rb=document.getElementById("yresend"); if(rb) rb.hidden=true; say("Natijangiz yuborilmoqda…");
+    bSend("/api/score",{ev:L.hash,pid:Y.pid,name:Y.name.trim().slice(0,24)||"Ishtirokchi",score:res.s,ok:res.ok,n:LQ,secs:res.secs},function(i){ say("Internet sust. Natijangiz qayta yuborilmoqda ("+i+"). Sahifani yopmang.","no"); }).then(function(d){ SOLO.lposting=false;
+      if(d&&!d.err){ st.posted=true; ysave(); say("Natijangiz reytingga yozildi.","ok"); SOLO.board=d; var box=document.getElementById("yboard"); if(box&&SOLO.view==="live") bDraw(box,d); return; }
+      say(d.status===409?"Natijalarni qabul qilish vaqti tugagan.":"Natijangiz yuborilmadi. Internetni tekshirib, qayta yuboring.","no"); var r2=document.getElementById("yresend"); if(r2) r2.hidden=d.status===409; }); };
   var c=el("section","hero send");
   if(st.joined){ var nm=el("p","namel"); nm.textContent=Y.name.trim()||"Ishtirokchi";
     c.append(el("span","yorliq",esc(b.title)+" · jonli musobaqa"), nm, el("div","big2",res.ok+"<small> / "+LQ+"</small>"), el("p","sub2","to'g'ri javob"));
     var gl=el("div","glass"); [[res.s,"ball"],[Math.round(res.ok*100/LQ)+"%","aniqlik"],[mmss(res.secs),"javob vaqti"]].forEach(function(x){ gl.append(el("div",null,"<b>"+x[0]+"</b><span>"+x[1]+"</span>")); }); c.append(gl); }
   else c.append(el("span","yorliq",esc(b.title)+" · jonli musobaqa"), el("h1",null,"Musobaqa tugadi"), el("p",null,"Soat "+lHM(L.start)+" da o'tkazildi. Natijalar quyida."));
   w.append(c);
+  if(st.joined&&!st.posted){ var rs=btn("Natijani qayta yuborish","bt g",send); rs.id="yresend"; rs.hidden=true; w.append(ps,rs);
+    if(SOLO.lposting) say("Natijangiz yuborilmoqda…"); else if(late) say("Natijangiz reytingga yuborilmagan, qabul qilish vaqti tugagan.","no"); else setTimeout(send,Math.random()*1500); }
   var box=el("section","card board"+(st.joined?"":" big")); box.id="yboard"; bDraw(box,SOLO.board,!st.joined); w.append(box);
   var tick=bWatch(L.hash,!st.joined); if(SOLO.board||!st.joined||st.posted) tick(); else setTimeout(function(){ if(SOLO.view==="live") tick(); },3000);
   var r=el("div","brow col");
@@ -1525,8 +1531,20 @@ const QN=10, HWN=15, SNN=20, QSEC=20;
 const PUB=true;
 const LIVE=true;
 /* ---- jonli reyting (faqat o'z serverimizda) ---- */
-async function bSend(path,body){ try{ const r=await fetch(path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}); return r.ok?await r.json():{err:1}; }catch(e){ return {err:1}; } }
-async function bPost(body){ try{ const r=await fetch("/api/score",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}); return r.ok?await r.json():{err:1}; }catch(e){ return {err:1}; } }
+/* tarmoq uzilsa yoki server band bo'lsa — qayta-qayta yuboriladi (server takrorni o'zi tashlab yuboradi) */
+const BWAIT=[1,2,4,7,12,20,30,30,30];
+async function bSend(path,body,note){
+  for(let i=0;;i++){
+    let st=0;
+    try{ const ac=new AbortController(), tm=setTimeout(()=>ac.abort(),12000);
+      const r=await fetch(path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body),signal:ac.signal}); st=r.status; const d=r.ok?await r.json():null; clearTimeout(tm); if(d) return d; }catch(e){}
+    if((st>=400&&st<500&&st!==429)||i>=BWAIT.length) return {err:1,status:st};
+    if(note) note(i+1);
+    await new Promise(res=>{ const go=()=>{ clearTimeout(t); window.removeEventListener("online",go); res(); }, t=setTimeout(go,BWAIT[i]*1000*(.7+Math.random()*.6)); window.addEventListener("online",go); });
+  }
+}
+async function bPost(body){ Y.pend={body,t:Date.now()}; ysave(); const d=await bSend("/api/score",body); if(!d.err||(d.status>=400&&d.status<500)){ if(Y.pend&&Y.pend.body===body){ delete Y.pend; ysave(); } } return d; }
+const nameOk=()=>((Y.name||"").match(/\p{L}/gu)||[]).length>=3;
 async function bGet(ev){ try{ const r=await fetch("/api/board?ev="+encodeURIComponent(ev)+"&pid="+encodeURIComponent(Y.pid||""),{headers:Y.adm?{authorization:"Bearer "+Y.adm}:{}}); return r.ok?await r.json():null; }catch(e){ return null; } }
 function bDraw(box,d,big){
   box.replaceChildren();
@@ -1644,7 +1662,7 @@ function sSinovHome(w){
   hero.append(el("span","yorliq",esc(b.sub)), el("h1",null,esc(b.title)+": bilimingizni sinang"), el("p",null,SNN+" ta savol, 4 ta javobdan bittasi to'g'ri. Har savolga "+QSEC+" soniya, tez javobga ko'proq ball."));
   const gl=el("div","glass"); [[SNN,"savol"],["~5","daqiqa"],[best!=null?best:"–","rekordingiz"]].forEach(x=>gl.append(el("div",null,"<b>"+x[0]+"</b><span>"+x[1]+"</span>"))); hero.append(gl); w.append(hero);
   const c=el("section","card hwc plain"); const lab=el("label",null,"Ismingiz"); lab.htmlFor="yname"; const inp=el("input"); inp.id="yname"; inp.maxLength=24; inp.placeholder="Ism Familiya"; inp.autocomplete="name"; inp.value=Y.name; inp.oninput=()=>{ Y.name=inp.value; ysave(); };
-  c.append(lab, inp, btn("Sinovni boshlash","bt g",()=>{ if(!Y.name.trim()){ toast("Avval ismingizni yozing"); inp.focus(); return; } playSinov(sn); }));
+  c.append(lab, inp, btn("Sinovni boshlash","bt g",()=>{ if(!nameOk()){ toast("Ismingizni to'liq yozing (kamida 3 harf)"); inp.focus(); return; } playSinov(sn); }));
   if(LIVE) c.append(el("p","bnote","Ismingiz va balingiz reytingda hammaga ko'rinadi."));
   w.append(c);
   if(LIVE) w.append(btn("Reytingni ko'rish","bt w",()=>{ SOLO.board=null; SOLO.view="board"; render(); }));
@@ -1678,7 +1696,7 @@ function sHome(w){
     const c=el("section","card hwc");
     c.append(el("span","yorliq","Uy vazifasi"), el("h2",null,esc(hb.title)+" · "+rangeText(hw.units)+"-"+hb.uw), el("p",null,HWN+" ta savol. Hammaga bir xil savollar chiqadi. Oxirida natijangizni guruhga yuborasiz."+(done!=null?" Eng yaxshi natijangiz: "+done+" ball.":"")));
     const lab=el("label",null,"Ismingiz"); lab.htmlFor="yname"; const inp=el("input"); inp.id="yname"; inp.maxLength=24; inp.placeholder="Ism Familiya"; inp.autocomplete="name"; inp.value=Y.name; inp.oninput=()=>{ Y.name=inp.value; ysave(); };
-    c.append(lab, inp, btn(done!=null?"Qayta o'ynash":"Vazifani boshlash","bt g",()=>{ if(!Y.name.trim()){ toast("Avval ismingizni yozing"); inp.focus(); return; } playHw(hw); })); w.append(c); }
+    c.append(lab, inp, btn(done!=null?"Qayta o'ynash":"Vazifani boshlash","bt g",()=>{ if(!nameOk()){ toast("Ismingizni to'liq yozing (kamida 3 harf)"); inp.focus(); return; } playHw(hw); })); w.append(c); }
   const sts=D.map(u=>stageOf(bid,u.n).s), stars=sts.reduce((p,q)=>p+q,0), passed=sts.filter(v=>v>=2).length;
   const hero=el("section","hero");
   hero.append(el("span","yorliq","Kunlik vazifa"), el("h1",null,doneToday?"Bugungi vazifa bajarildi":"Bugungi "+QN+" ta savol"), el("p",null,"Har savolga "+QSEC+" soniya. Tez javobga ko'proq ball."));
@@ -1815,6 +1833,7 @@ function routeHash(){
 { const _r=render; render=function(){ const g=APP.view==="game", st=g&&!S.started; document.body.classList.add("yk"); document.body.classList.toggle("gd",g&&!st); document.body.classList.toggle("hd",(!g&&APP.view!=="solo")||st); document.body.classList.toggle("hds",st); _r(); }; }
 routeHash(); APP.view="solo";
 window.addEventListener("hashchange",()=>{ if(routeHash()){ sStop(); render(); } });
+if(LIVE&&Y.pend){ if(Date.now()-Y.pend.t<6*3600e3) bPost(Y.pend.body); else { delete Y.pend; ysave(); } }
 
 render();
 </script>
