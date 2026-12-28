@@ -234,7 +234,7 @@ body.yk::before,body.yk::after{display:none}
 .yk .solo button{appearance:none;font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;margin:0;box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .yk .solo button:disabled{opacity:1;cursor:default}
 .yk .solo button:focus-visible,.yk .solo input:focus-visible,.yk .solo summary:focus-visible,.yk .solo textarea:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
-.yk .solo .ar{font-family:"Noto Naskh Arabic",serif;line-height:1.8;font-weight:700}
+.yk .solo .ar{font-family:var(--f-ar);line-height:1.8;font-weight:700}
 /* tepa */
 .yk .ytop{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
 .yk .brand{display:flex;flex-direction:column;line-height:1.15}
@@ -562,6 +562,75 @@ body.gd{--chalk:var(--ink);--dim:var(--muted);--panel:var(--card);--panel-hi:var
 .gd .rules{color:var(--muted)}.gd .rules b{color:var(--ink)}
 body.yk #toast{background:#0A2160;color:#fff;border-radius:16px;font-family:var(--f-ui);font-weight:800;box-shadow:0 10px 30px rgba(10,33,96,.35)}
 body.yk #toast button{background:#fff;color:#0A2160;border:0;border-radius:99px;box-shadow:none}
+
+/* ===== Professional qatlam: arabcha shrift, palitralar, chuqurlik ===== */
+@font-face{font-family:"Adab Amiri";font-weight:400;font-display:swap;size-adjust:122%;src:local("Amiri"),local("Amiri Regular"),url(https://cdn.jsdelivr.net/npm/@fontsource/amiri@6.0.0/files/amiri-arabic-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Adab Amiri";font-weight:700;font-display:swap;size-adjust:122%;src:local("Amiri Bold"),url(https://cdn.jsdelivr.net/npm/@fontsource/amiri@6.0.0/files/amiri-arabic-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Adab Scheh";font-weight:400;font-display:swap;size-adjust:118%;src:local("Scheherazade New"),local("Scheherazade New Regular"),url(https://cdn.jsdelivr.net/npm/@fontsource/scheherazade-new@6.0.0/files/scheherazade-new-arabic-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Adab Scheh";font-weight:700;font-display:swap;size-adjust:118%;src:local("Scheherazade New Bold"),url(https://cdn.jsdelivr.net/npm/@fontsource/scheherazade-new@6.0.0/files/scheherazade-new-arabic-700-normal.woff2) format("woff2")}
+body[data-arf="amiri"]{--f-ar:"Adab Amiri","Amiri","Noto Naskh Arabic",serif;--ar-w:400}
+body[data-arf="scheh"]{--f-ar:"Adab Scheh","Scheherazade New","Noto Naskh Arabic",serif;--ar-w:400}
+body[data-arf="naskh"]{--f-ar:"Noto Naskh Arabic","Amiri",serif;--ar-w:700}
+body.yk .ar,body.yk .solo .ar,body.yk .lineb span,body.yk .tiles button{font-family:var(--f-ar);font-weight:var(--ar-w,700)}
+/* --- palitralar (yorug' rejim asosida) --- */
+body[data-pal="kok"]{--grad:linear-gradient(135deg,#0E2596 0%,#1B3DE8 52%,#4467FF 100%);--tile:linear-gradient(160deg,#2A4CF0,#1632C4);--tile-sh:#0C1F8A}
+body[data-pal="logo"]{--bg:#F3F5FA;--ink:#021342;--muted:#4A587F;--line:#DDE2EE;--primary:#0B2A8A;--blue-bg:#E3E8F6;--blue-ink:#0B2A8A;
+  --grad:linear-gradient(135deg,#021342 0%,#0B2A8A 70%,#15409F 100%);--tile:linear-gradient(160deg,#0E2E94,#021342);--tile-sh:#010A26;
+  --green:#00873A;--green-sh:#04351A;--sh-card:0 6px 18px rgba(2,19,66,.08);--sh-up:0 10px 26px rgba(2,19,66,.28);--wsh:#C7CEDF;--glass:rgba(255,255,255,.12)}
+body[data-pal="tun"]{color-scheme:dark;--bg:#050B24;--card:#0E1840;--ink:#F1F4FF;--muted:#A4B1DC;--line:#22306A;--primary:#4D6BFF;--blue-bg:#1C2B74;--blue-ink:#B3C1FF;
+  --green-bg:#0F3A26;--green-ink:#5FE08F;--red:#FF6B62;--red-bg:#44201E;--red-ink:#FF9A93;--yellow-bg:#3D3410;--yellow-ink:#FFD866;
+  --grad:linear-gradient(135deg,#1632C4 0%,#3555F5 60%,#5B7BFF 100%);--tile:linear-gradient(160deg,#3555F5,#1A2FB0);--tile-sh:#0A1560;
+  --sh-card:0 8px 22px rgba(0,0,0,.35);--sh-up:0 12px 30px rgba(0,0,0,.45);--wsh:#030718;--glass:rgba(5,11,36,.4)}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) body[data-pal="kok"],:root:not([data-theme="light"]) body[data-pal="logo"]{--tile:linear-gradient(160deg,#3555F5,#1A2FB0);--tile-sh:#0A1560} }
+/* --- fon chuqurligi --- */
+body.yk{background:radial-gradient(1100px 560px at 8% -12%,color-mix(in srgb,var(--primary) 13%,transparent),transparent 62%),radial-gradient(900px 520px at 108% 112%,color-mix(in srgb,var(--green) 9%,transparent),transparent 60%),var(--bg);background-attachment:fixed}
+/* --- qahramon karta: brend belgisi --- */
+.yk .hero{position:relative;overflow:hidden;isolation:isolate}
+.yk .hero::after{content:"";position:absolute;z-index:-1;right:-36px;bottom:-56px;width:240px;height:240px;background:var(--logo) center/contain no-repeat;filter:brightness(0) invert(1);opacity:.09;transform:rotate(-8deg);pointer-events:none}
+.yk .hero::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(420px 220px at 88% 0%,rgba(255,255,255,.18),transparent 70%);pointer-events:none}
+.yk .glass div{backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.14)}
+/* --- markaz kartalari --- */
+.hd .book{transition:transform .15s,box-shadow .15s}
+.hd .book:hover{transform:translateY(-3px);box-shadow:0 14px 30px color-mix(in srgb,var(--primary) 18%,transparent)}
+.hd .book .num{background:var(--tile);color:#fff;box-shadow:0 3px 0 var(--tile-sh)}
+.hd .book h2{font-size:21px}
+.hd .stat b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* --- jamoaviy o'yin --- */
+.gd #bar{gap:14px;padding:16px 20px 10px}
+.gd .team{border-radius:22px;padding:.6em .9em;gap:.7em}
+.gd .team .em{background:var(--bg);border-radius:.35em;padding:.12em .18em}
+.gd .team.turn{background:var(--card);border-color:var(--primary);box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 18%,transparent),var(--sh-card)}
+.gd .team.turn .nm small{color:var(--blue-ink);font-weight:900;text-transform:uppercase;letter-spacing:.06em}
+.gd nav{background:var(--card);border-radius:99px;box-shadow:var(--sh-card);margin:2px 20px 10px;padding:6px 8px;gap:4px;justify-content:flex-start;align-items:center}
+.gd nav button{background:transparent;box-shadow:none;color:var(--muted)}
+.gd nav button:first-child{background:var(--bg);color:var(--ink)}
+.gd nav button.on{background:var(--primary);color:#fff;box-shadow:none}
+.gd nav .sp+button{margin-left:auto}
+.gd nav .sp~button{font-size:.74em;border:1.5px solid var(--line)}
+.gd #clk{background:var(--blue-bg);border-radius:99px;padding:.3em .8em}
+@media(max-width:1199px){.gd nav{border-radius:24px}.gd nav .sp+button{margin-left:0}}
+.gd .field{gap:clamp(8px,1vw,16px)}
+.gd .les{border-radius:22px;padding:12px;gap:8px}
+.gd .les h2{color:var(--ink);font-size:1.05em}
+.gd .les button{background:var(--tile);color:#fff;border-radius:14px;box-shadow:0 .16em 0 var(--tile-sh);padding:.3em 0}
+.gd .les button:hover:not(:disabled){background:var(--tile);filter:brightness(1.12);transform:translateY(-2px)}
+.gd .les button:disabled{background:transparent;box-shadow:none;border:2px dashed var(--line);color:transparent;filter:none}
+.gd .les button small{opacity:.85}
+.gd .qbox{padding:clamp(20px,3vw,44px);gap:clamp(12px,2vh,24px)}
+.gd .qbox .top{align-items:center}
+.gd .qbox .top>:first-child{background:var(--blue-bg);color:var(--blue-ink);border-radius:99px;padding:.45em 1em}
+.gd .cd{background:var(--grad);color:#fff;border-radius:99px;min-width:2.6em;padding:.15em .6em;text-align:center}
+.gd .cd.end{background:var(--red);color:#fff}
+.gd .who{align-self:center;background:var(--yellow-bg);color:var(--yellow-ink);border-radius:99px;padding:.3em 1em}
+.gd .q{font-weight:900}
+.gd .a{color:var(--ink)}
+.gd .a .ar,.gd .a.ar{color:var(--green-ink)}
+.gd .tiles button{background:var(--tile);box-shadow:0 .14em 0 var(--tile-sh);border-radius:18px;padding:.05em .5em}
+.gd .lineb{border-style:dashed}
+.gd .center h2,.gd .center .d{font-size:clamp(24px,3vw,52px)}
+.yk .qcard .ar.big,.yk .qcard .ar{line-height:1.85;padding-top:.12em}
+.yk .opts.aro .ot .ar{line-height:1.7}
+.yk .stage .sb b .ar{font-size:21px}
 
 </style>
 </head>
@@ -1670,6 +1739,8 @@ function routeHash(){
   const hw=parseHw(h); if(hw){ SOLO.hw=hw; SOLO.sinov=null; SOLO.lock=hw.bid; Y.book=hw.bid; APP.view="solo"; SOLO.view="home"; return true; }
   return false;
 }
+{ const PRO={pal:"kok",arf:"amiri"}; try{ const q=new URLSearchParams(location.search); if(q.get("pal")) PRO.pal=q.get("pal"); if(q.get("arf")) PRO.arf=q.get("arf"); }catch(e){}
+  document.body.dataset.pal=PRO.pal; document.body.dataset.arf=PRO.arf; document.body.style.setProperty("--logo","url("+LOGO+")"); }
 { const _r=render; render=function(){ const g=APP.view==="game", st=g&&!S.started; document.body.classList.add("yk"); document.body.classList.toggle("gd",g&&!st); document.body.classList.toggle("hd",(!g&&APP.view!=="solo")||st); document.body.classList.toggle("hds",st); _r(); }; }
 routeHash(); APP.view="solo";
 window.addEventListener("hashchange",()=>{ if(routeHash()){ sStop(); render(); } });
