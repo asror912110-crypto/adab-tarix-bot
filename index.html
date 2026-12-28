@@ -493,6 +493,76 @@ body.hds #bar,body.hds #nav{display:none}
 .hd .gpick .hint{margin:0}
 @media(max-width:600px){.hd .stats{grid-template-columns:repeat(3,1fr);gap:8px}.hd .stat{padding:12px}.hd .stat b{font-size:24px}.hd main .hubnav button{padding:0 14px}}
 
+/* ===== Jamoaviy o'yin: Uslub D (sinf ekrani uchun yirik o'lchamlar saqlanadi) ===== */
+body.gd{--chalk:var(--ink);--dim:var(--muted);--panel:var(--card);--panel-hi:var(--yellow-bg);--amber:var(--primary);--amber-ink:#fff;--turf-deep:var(--card);--turf:var(--bg);
+  --ok:var(--green-ink);--bad:var(--red-ink);--f:var(--f-ui);--f-d:var(--f-ui);font-family:var(--f-ui);font-weight:600;color:var(--ink);background:var(--bg)}
+.gd h1,.gd h2,.gd .d{font-family:var(--f-ui);font-weight:900;letter-spacing:0}
+.gd button{font-family:var(--f-ui);font-weight:800;color:#0A2160;background:#fff;border:0;border-radius:99px;padding:.5em 1.1em;box-shadow:0 .22em 0 var(--wsh);transition:transform .08s,box-shadow .08s}
+.gd button:hover:not(:disabled){border-color:transparent}
+.gd button:active:not(:disabled){transform:translateY(.16em);box-shadow:0 .06em 0 var(--wsh)}
+.gd button:focus-visible,.gd input:focus-visible,.gd select:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.gd button.gold{background:var(--green);color:#fff;box-shadow:0 .22em 0 var(--green-sh);font-weight:900}
+.gd button.gold:active:not(:disabled){box-shadow:0 .06em 0 var(--green-sh)}
+.gd button:disabled{opacity:.4}
+.gd input,.gd select,.gd textarea{font-family:var(--f-ui);font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px}
+/* tablo */
+.gd #bar{gap:12px;padding:14px 18px 8px}
+.gd .team{background:var(--card);border:3px solid transparent;border-left:10px solid var(--tc);border-radius:20px;padding:.5em .8em;box-shadow:var(--sh-card)}
+.gd .team.turn{border-color:var(--primary);border-left-color:var(--tc);background:var(--blue-bg)}
+.gd .team .nm{font-weight:800}
+.gd .team .nm small{color:var(--muted);font-weight:700}
+.gd .team b{font-family:var(--f-ui);font-weight:900;color:var(--ink)}
+.gd .team .ops button{background:var(--bg);box-shadow:none;color:var(--ink);font-weight:800}
+.gd .cards i{box-shadow:0 0 0 1px rgba(10,33,96,.25)}
+/* bosqichlar menyusi */
+.gd nav{gap:6px;padding:6px 18px 10px}
+.gd nav button{background:var(--card);box-shadow:var(--sh-card);color:var(--muted);padding:.5em 1.1em}
+.gd nav button.on{background:var(--primary);color:#fff;box-shadow:0 .22em 0 #0F2AB0}
+.gd #clk{font-family:var(--f-ui);font-weight:900;color:var(--blue-ink)}
+.gd #clk.over{color:var(--red-ink)}
+.gd main{padding:8px 18px 18px}
+.gd .hint{color:var(--muted);font-weight:700}
+.gd .msg.ok{color:var(--green-ink)}.gd .msg.no{color:var(--red-ink)}
+.gd .tbtn{border:3px solid var(--tc);box-shadow:0 .22em 0 var(--wsh)}
+.gd .pill button.on{background:var(--primary);color:#fff;box-shadow:0 .22em 0 #0F2AB0}
+/* maydon */
+.gd .les{background:var(--card);border:0;border-radius:18px;padding:10px;box-shadow:var(--sh-card)}
+.gd .les h2{color:var(--blue-ink);font-weight:900}
+.gd .les p{color:var(--muted);font-weight:700}
+.gd .les p i{color:var(--blue-ink)}
+.gd .les button{font-family:var(--f-ui);font-weight:900;background:var(--blue-bg);color:var(--blue-ink);box-shadow:none;border-radius:12px}
+.gd .les button:hover:not(:disabled){background:var(--primary);color:#fff}
+.gd .les button:disabled{background:transparent;color:transparent;opacity:1;box-shadow:inset 0 0 0 2px var(--line)}
+.gd .les button small{font-family:var(--f-ui);font-weight:800}
+/* savol oynasi */
+.gd .veil{background:rgba(10,33,96,.6)}
+.gd .qbox{background:var(--card);border:0;border-radius:26px;box-shadow:0 20px 60px rgba(10,33,96,.35)}
+.gd .qbox .top{color:var(--muted);font-weight:800}
+.gd .cd,.gd .clock{font-family:var(--f-ui);font-weight:900;color:var(--blue-ink)}
+.gd .cd.end,.gd .clock.low{color:var(--red-ink)}
+.gd .dbl{font-family:var(--f-ui);font-weight:900;background:var(--yellow);color:#0A2160}
+.gd .who{color:var(--blue-ink);font-weight:800}
+.gd .q,.gd .uz,.gd .word{color:var(--ink);font-weight:800}
+.gd .a{border-top:2px solid var(--line);color:var(--green-ink)}
+.gd .ans.ok{color:var(--green-ink)}.gd .ans.no{color:var(--red-ink)}
+.gd .judge .yes{background:var(--green);color:#fff;box-shadow:0 .22em 0 var(--green-sh)}
+/* gap yasash, final, yakun */
+.gd .lineb{border:3px dashed var(--line);border-radius:20px;background:var(--card)}
+.gd .lineb span{background:var(--green);color:#fff}
+.gd .tiles button{background:#0A2160;color:#fff;box-shadow:0 .14em 0 #040E2E;border-radius:16px;font-weight:700}
+.gd .tiles button.shake{background:#C9261D;color:#fff;box-shadow:0 .14em 0 #7A130E}
+.gd .slot{background:var(--card);border:0;border-left:8px solid var(--tc);border-radius:0 18px 18px 0;box-shadow:var(--sh-card)}
+.gd .slot label{color:var(--muted)}
+.gd .pod .p{background:var(--card);border-left:10px solid var(--tc);border-radius:0 18px 18px 0;box-shadow:var(--sh-card)}
+.gd .pod .p .pl{font-family:var(--f-ui);font-weight:900;color:var(--muted)}
+.gd .pod .p:first-child{background:var(--yellow-bg);outline:3px solid var(--yellow)}
+.gd .pod .p:first-child .pl{color:var(--yellow-ink)}
+.gd .pod .p b{font-family:var(--f-ui);font-weight:900;color:var(--ink)}
+.gd .pod small{color:var(--muted)}
+.gd .rules{color:var(--muted)}.gd .rules b{color:var(--ink)}
+body.yk #toast{background:#0A2160;color:#fff;border-radius:16px;font-family:var(--f-ui);font-weight:800;box-shadow:0 10px 30px rgba(10,33,96,.35)}
+body.yk #toast button{background:#fff;color:#0A2160;border:0;border-radius:99px;box-shadow:none}
+
 </style>
 </head>
 <body>
@@ -1600,7 +1670,7 @@ function routeHash(){
   const hw=parseHw(h); if(hw){ SOLO.hw=hw; SOLO.sinov=null; SOLO.lock=hw.bid; Y.book=hw.bid; APP.view="solo"; SOLO.view="home"; return true; }
   return false;
 }
-{ const _r=render; render=function(){ const g=APP.view==="game", st=g&&!S.started; document.body.classList.toggle("yk",!g||st); document.body.classList.toggle("hd",(!g&&APP.view!=="solo")||st); document.body.classList.toggle("hds",st); _r(); }; }
+{ const _r=render; render=function(){ const g=APP.view==="game", st=g&&!S.started; document.body.classList.add("yk"); document.body.classList.toggle("gd",g&&!st); document.body.classList.toggle("hd",(!g&&APP.view!=="solo")||st); document.body.classList.toggle("hds",st); _r(); }; }
 routeHash(); APP.view="solo";
 window.addEventListener("hashchange",()=>{ if(routeHash()){ sStop(); render(); } });
 
