@@ -216,13 +216,13 @@ body.yk{
   --f-ui:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   background:var(--bg); color:var(--ink); color-scheme:light;
 }
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) body.yk{
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) body.yk,:root:not([data-theme="light"]) body.hd{
   --bg:#081233; --card:#111E4D; --ink:#EEF2FF; --muted:#A9B6E0; --line:#26346B;
   --primary:#3F5FF5; --blue-bg:#24378A; --blue-ink:#A9BAFF;
   --green-bg:#0F3A26; --green-ink:#5FE08F; --red:#FF6B62; --red-bg:#44201E; --red-ink:#FF9A93;
   --yellow-bg:#3D3410; --yellow-ink:#FFD866;
   --grad:linear-gradient(140deg,#1B3DE8,#3F5FF5); --sh-card:0 6px 18px rgba(0,0,0,.28); --sh-up:0 8px 22px rgba(0,0,0,.4); --wsh:#060D26; color-scheme:dark; } }
-:root[data-theme="dark"] body.yk{
+:root[data-theme="dark"] body.yk,:root[data-theme="dark"] body.hd{
   --bg:#081233; --card:#111E4D; --ink:#EEF2FF; --muted:#A9B6E0; --line:#26346B;
   --primary:#3F5FF5; --blue-bg:#24378A; --blue-ink:#A9BAFF;
   --green-bg:#0F3A26; --green-ink:#5FE08F; --red:#FF6B62; --red-bg:#44201E; --red-ink:#FF9A93;
@@ -391,6 +391,107 @@ body.yk::before,body.yk::after{display:none}
 .yk .rtx{display:flex;flex-direction:column}
 .yk .rtx b{font:800 15px/1.3 var(--f-ui)}
 .yk .rtx span{font:700 13px/1.35 var(--f-ui);color:var(--muted)}
+
+/* ===== O'yinlar markazi: Uslub D (ustoz paneli) ===== */
+body.hd{--chalk:var(--ink);--dim:var(--muted);--panel:var(--card);--amber:var(--primary);--amber-ink:#fff;--turf-deep:var(--card);--f:var(--f-ui);--f-d:var(--f-ui);--ok:var(--green-ink);--bad:var(--red-ink);
+  font-family:var(--f-ui);font-size:15px;line-height:1.45;font-weight:600;color:var(--ink);background:var(--bg)}
+body.hds #bar,body.hds #nav{display:none}
+.hd main{padding:16px 20px 32px;gap:16px}
+.hd h1,.hd h2{font-family:var(--f-ui);font-weight:900;letter-spacing:0;text-transform:none;color:var(--ink)}
+.hd .hub{width:min(1180px,100%);gap:20px;padding:0 0 32px}
+/* tepa */
+.hd .hubhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:0;border:0}
+.hd .hubnav{display:flex;gap:4px;background:var(--card);border-radius:99px;padding:5px;box-shadow:var(--sh-card);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.hd .hubnav::-webkit-scrollbar{display:none}
+.hd main .hubnav button{flex:0 0 auto;background:transparent;box-shadow:none;border:0;color:var(--muted);min-height:44px;padding:0 18px;font:800 15px/1 var(--f-ui)}
+.hd main .hubnav button.on{background:var(--primary);color:#fff}
+.hd .hubnav small{opacity:.75;margin-left:.35em;font-variant-numeric:tabular-nums}
+.hd .ptitle{display:flex;flex-direction:column;gap:4px}
+.hd .ptitle h1{font-size:28px;line-height:1.2}
+.hd .hint{text-align:left;color:var(--muted);font:700 14px/1.45 var(--f-ui);max-width:70ch}
+/* tugmalar */
+.hd main button{appearance:none;font:800 15px/1.2 var(--f-ui);color:#0A2160;background:#fff;border:0;border-radius:99px;min-height:44px;padding:0 20px;box-shadow:0 4px 0 var(--wsh);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.hd main button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--wsh)}
+.hd main button.gold{background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-sh);font-weight:900}
+.hd main button.gold:active:not(:disabled){box-shadow:0 1px 0 var(--green-sh)}
+.hd main button.on{background:var(--primary);color:#fff;box-shadow:0 4px 0 #0F2AB0}
+.hd main button.danger{background:var(--card);color:var(--red-ink);box-shadow:none;border:2px solid var(--red)}
+.hd main button:disabled{opacity:.45;cursor:default}
+.hd main button:focus-visible,.hd main input:focus-visible,.hd main select:focus-visible,.hd main textarea:focus-visible,.hd main summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.hd main input,.hd main select,.hd main textarea{font:700 15px/1.4 var(--f-ui);color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;max-width:100%}
+.hd .btnlike{display:inline-flex;align-items:center;font:800 15px/1.2 var(--f-ui);color:#0A2160;background:#fff;border:0;border-radius:99px;min-height:44px;padding:0 20px;box-shadow:0 4px 0 var(--wsh)}
+/* qahramon karta */
+.hd .hero.dh{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding:26px 28px}
+.hd .dht{display:flex;flex-direction:column;gap:6px;flex:1 1 420px;min-width:0}
+.hd .hero.dh h1{color:#fff;font-size:30px;line-height:1.15}
+.hd .hero.dh p{color:#fff;opacity:.92;font:600 15px/1.45 var(--f-ui);max-width:60ch;margin:0}
+.hd .hero.dh .glass{flex:0 1 380px;margin:0}
+.hd .gpick{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px}
+.hd .gpick .gl{font:800 14px/1 var(--f-ui)}
+.hd .gpick select{min-width:240px}
+/* kitoblar */
+.hd .books{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.hd .book{background:var(--card);border:2px solid transparent;border-radius:20px;padding:16px;box-shadow:var(--sh-card);gap:10px;transition:none}
+.hd .book:hover{transform:none;border-color:transparent}
+.hd .book.mine{outline:0;border-color:var(--primary)}
+.hd .bkh{display:flex;align-items:center;gap:12px}
+.hd .book .num{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--blue-bg);color:var(--blue-ink);font:900 17px/1 var(--f-ui)}
+.hd .bkt{min-width:0}
+.hd .book h2{font-size:20px;line-height:1.2}
+.hd .book .sub{font:700 13px/1.35 var(--f-ui);color:var(--muted);margin:0}
+.hd .book .meta{font:700 13px/1.35 var(--f-ui);color:var(--muted);margin:0}
+.hd .book .row{margin-top:auto;padding-top:4px;gap:10px}
+.hd .live{background:var(--yellow-bg);border:0;border-radius:14px;padding:10px 12px;font:700 13px/1.4 var(--f-ui);color:var(--ink)}
+.hd .live.done{background:var(--bg)}
+.hd .live .dot{background:var(--yellow-ink)}
+.hd .live .mini b{font-family:var(--f-ui);font-weight:900;color:var(--blue-ink)}
+.hd .tag{border:2px dashed var(--line);color:var(--muted);font:800 13px/1 var(--f-ui);padding:10px 14px}
+/* ro'yxatlar */
+.hd .recent{background:var(--card);border:0;border-radius:20px;padding:18px;box-shadow:var(--sh-card);gap:10px;align-items:flex-start}
+.hd .recent h2{font-size:18px}
+.hd .recent .hrow{width:100%}
+.hd .hlist{gap:8px}
+.hd .hrow{background:var(--card);border-radius:16px;padding:12px 16px;box-shadow:var(--sh-card);grid-template-columns:150px minmax(160px,1fr) minmax(0,2fr)}
+.hd .recent .hrow{background:var(--bg);box-shadow:none}
+.hd .hrow .hd{color:var(--muted);font:700 13px/1.3 var(--f-ui)}
+.hd .hrow .hg{font:800 15px/1.3 var(--f-ui)}
+.hd .hrow .hg small{font:700 13px/1.3 var(--f-ui);color:var(--muted)}
+.hd .hrow .hs span{border-left:4px solid var(--tc);padding-left:8px;font:700 14px/1.3 var(--f-ui)}
+.hd .hrow .hs b{font-family:var(--f-ui);font-weight:900;color:var(--ink)}
+.hd .hrow .hs span.win{background:var(--yellow-bg);border-radius:0 8px 8px 0;padding:3px 8px}
+.hd .hrow .hs span.win::after{content:""}
+@media(max-width:760px){.hd .hrow{grid-template-columns:1fr}}
+.hd .stats{gap:12px}
+.hd .stat{background:var(--card);border:0;border-radius:20px;padding:16px;box-shadow:var(--sh-card)}
+.hd .stat b{font:900 32px/1.1 var(--f-ui);color:var(--blue-ink);font-variant-numeric:tabular-nums}
+.hd .stat span{font:700 13px/1.35 var(--f-ui);color:var(--muted)}
+.hd .empty{border:2px dashed var(--line);border-radius:20px;color:var(--muted);font:700 15px/1.5 var(--f-ui);padding:36px 16px}
+.hd .glist{gap:14px}
+.hd .gcard{background:var(--card);border:0;border-radius:20px;padding:18px;box-shadow:var(--sh-card)}
+.hd .gcard h2{font-size:19px}
+.hd .gcard .sub{font:700 13px/1.4 var(--f-ui);color:var(--muted)}
+.hd .gcard .tms span{border-left:4px solid var(--tc);background:var(--bg);border-radius:0 10px 10px 0;padding:6px 10px;font:800 14px/1.3 var(--f-ui)}
+.hd .gcard .tms small{color:var(--muted);font-weight:700}
+.hd .row{gap:10px}
+.hd .pill{justify-content:flex-start}
+.hd .pill>span{font:800 14px/1.3 var(--f-ui);min-width:120px}
+.hd .pill select,.hd .hub .row select{background:var(--card)}
+/* sozlash va guruh formasi */
+.hd .setup{width:min(900px,100%);gap:14px;background:var(--card);border-radius:26px;padding:24px;box-shadow:var(--sh-card)}
+.hd .setup h1{color:var(--ink);font-size:28px;line-height:1.2}
+.hd .gform{text-align:left}
+.hd .gtop label{font:800 13px/1.3 var(--f-ui);margin-bottom:6px}
+.hd .slots{gap:12px}
+.hd .slot{background:var(--bg);border:0;border-left:5px solid var(--tc);border-radius:0 16px 16px 0}
+.hd .rules{color:var(--muted);font:700 14px/1.6 var(--f-ui)}
+.hd .kidsframe{border-radius:20px;box-shadow:var(--sh-card)}
+.hd details{background:var(--card);border-radius:20px;padding:14px 18px;box-shadow:var(--sh-card)}
+.hd summary{font:800 15px/1.3 var(--f-ui);cursor:pointer}
+@media(max-width:600px){.hd main{padding:12px 14px 24px}.hd .hero.dh{padding:20px}.hd .hero.dh h1{font-size:24px}}
+.hd .hubnav{flex-wrap:nowrap;justify-content:flex-start}
+.hd .gpick select{flex:0 1 320px;width:auto;min-width:200px}
+.hd .gpick .hint{margin:0}
+@media(max-width:600px){.hd .stats{grid-template-columns:repeat(3,1fr);gap:8px}.hd .stat{padding:12px}.hd .stat b{font-size:24px}.hd main .hubnav button{padding:0 14px}}
 
 </style>
 </head>
@@ -874,32 +975,36 @@ function recordResult(){
 
 /* ---------- tepa qism (markaz ekranlari) ---------- */
 function hubHead(root, title, sub){
-  const h=el("div","hubhead");
-  const br=el("div","brand"); br.append(el("span","logo","ADAB SCHOOL"), el("h1",null,esc(title)));
-  if(sub) br.append(el("p","hint",sub));
-  const nv=el("div","row hubnav");
-  nv.append(btn("O'yinlar",APP.view==="home"?"on":"",()=>{APP.view="home";render();}),
-    btn("Guruhlar <small>"+M.groups.length+"</small>",APP.view==="groups"?"on":"",()=>{APP.view="groups";APP.edit=null;render();}),
-    btn("Natijalar <small>"+M.hist.length+"</small>",APP.view==="results"?"on":"",()=>{APP.view="results";render();}),
-    btn("Yakka o'yin","",()=>{APP.view="solo";SOLO.view="home";render();}));
-  h.append(br,nv); root.append(h);
+  const h=el("header","hubhead");
+  const nv=el("nav","hubnav"); nv.setAttribute("aria-label","Bo'limlar");
+  const nb=(t,v,fn)=>{ const x=btn(t,APP.view===v?"on":"",fn); if(APP.view===v) x.setAttribute("aria-current","page"); return x; };
+  nv.append(nb("O'yinlar","home",()=>{APP.view="home";render();}),
+    nb("Guruhlar <small>"+M.groups.length+"</small>","groups",()=>{APP.view="groups";APP.edit=null;render();}),
+    nb("Natijalar <small>"+M.hist.length+"</small>","results",()=>{APP.view="results";render();}),
+    nb("Yakka o'yin","solo",()=>{APP.view="solo";SOLO.view="home";render();}));
+  h.append(sBrand("O'yinlar markazi"),nv); root.append(h);
+  if(APP.view!=="home"){ const t=el("div","ptitle"); t.append(el("h1",null,esc(title))); if(sub) t.append(el("p","hint",sub)); root.append(t); }
 }
 
 /* ---------- 1. Bosh sahifa: kitoblar ---------- */
 function vHome(root){
   const w=el("div","hub"); root.append(w);
-  hubHead(w,"O'yinlar markazi","Kitobni tanlang → darslar va jamoalar → o'yin. Guruh va natijalar shu kompyuterda saqlanadi.");
-  if(M.groups.length){ const gr=el("div","row pill gpick"); gr.append(el("span",null,"Bugungi guruh:"));
+  hubHead(w,"O'yinlar markazi","");
+  const hero=el("section","hero dh");
+  const ht=el("div","dht"); ht.append(el("span","yorliq","Ustoz paneli"), el("h1",null,"Bugun qaysi kitobdan o'ynaymiz?"), el("p",null,"Kitobni tanlang, darslar va jamoalarni belgilang, o'yinni boshlang. Guruh va natijalar shu kompyuterda saqlanadi."));
+  const gl=el("div","glass"); [[M.groups.length,"guruh"],[M.hist.length,"o'tkazilgan o'yin"],[BOOKS.filter(b=>!b.soon).length,"kitob"]].forEach(x=>gl.append(el("div",null,"<b>"+x[0]+"</b><span>"+x[1]+"</span>")));
+  hero.append(ht,gl); w.append(hero);
+  if(M.groups.length){ const gr=el("div","card gpick"); gr.append(el("span","gl","Bugungi guruh"));
     const sel=el("select"); sel.setAttribute("aria-label","Bugungi guruh"); sel.append(opt("","— tanlanmagan —")); M.groups.forEach(g=>sel.append(opt(g.id,g.name)));
     sel.value=APP.gid||""; sel.onchange=()=>{ APP.gid=sel.value; render(); }; gr.append(sel);
-    const g=M.groups.find(x=>x.id===APP.gid); if(g&&g.book){ const b=bookById(g.book); if(b) gr.append(el("span","hint","guruh kitobi: "+esc(b.title))); }
+    const g=M.groups.find(x=>x.id===APP.gid); if(g&&g.book){ const b=bookById(g.book); if(b) gr.append(el("span","hint","Guruh kitobi: "+esc(b.title))); }
     w.append(gr); }
   const grid=el("div","books");
   const g=M.groups.find(x=>x.id===APP.gid);
   BOOKS.forEach((b,i)=>{
     const c=el("article","book"+(b.soon?" soon":"")+(g&&g.book===b.id?" mine":"")); c.style.setProperty("--bc",b.color);
-    c.append(el("span","step",(i+1)+"-bosqich"), el("h2",null,esc(b.title)), el("p","sub",esc(b.sub)));
-    const meta=b.kind==="kids"?"Yakka o'yin · telefon yoki proyektor":b.soon?"Tayyorlanmoqda":b.fixed&&!b.dyn?PACKS[b.id].LES.length+" mavzu · jamoaviy":PACKS[b.id].DATA.length+" "+b.uw+" · jamoaviy";
+    const hd=el("div","bkh"), tx=el("div","bkt"); tx.append(el("h2",null,esc(b.title)), el("p","sub",esc(b.sub))); hd.append(el("span","num",String(i+1)), tx); c.append(hd);
+    const meta=b.kind==="kids"?"Yakka o'yin, telefon yoki proyektor":b.soon?"Tayyorlanmoqda":b.fixed&&!b.dyn?PACKS[b.id].LES.length+" ta mavzu, jamoaviy o'yin":PACKS[b.id].DATA.length+" ta "+b.uw+", jamoaviy o'yin";
     c.append(el("p","meta",meta));
     const s=!b.soon&&b.kind!=="kids"?inProgress(b.id):null;
     if(s){ const live=el("div","live"+(s.rec?" done":"")); const gn=s.gid&&M.groups.find(x=>x.id===s.gid)?" · "+esc(M.groups.find(x=>x.id===s.gid).name):"";
@@ -914,7 +1019,7 @@ function vHome(root){
   w.append(grid);
   const last=M.hist.slice(0,3);
   if(last.length){ const box=el("section","recent"); box.append(el("h2",null,"So'nggi o'yinlar"));
-    last.forEach(h=>box.append(histRow(h))); box.append(btn("Barcha natijalar →","",()=>{APP.view="results";render();})); w.append(box); }
+    last.forEach(h=>box.append(histRow(h))); box.append(btn("Barcha natijalar","",()=>{APP.view="results";render();})); w.append(box); }
 }
 
 /* ---------- 2. Guruhlar ---------- */
@@ -924,7 +1029,7 @@ function vGroups(root){
   hubHead(w,"Guruhlar","Guruh bir marta yoziladi: jamoa nomlari va o'quvchilar har o'yinda o'zi chiqadi.");
   if(APP.edit){ groupForm(w); return; }
   const r=el("div","row"); r.style.justifyContent="flex-start"; r.append(btn("+ Yangi guruh","gold",()=>{APP.edit="new";render();})); w.append(r);
-  if(!M.groups.length){ w.append(el("p","empty","Hali guruh yo'q. «Yangi guruh» tugmasini bosing — masalan «A1 · Du-Chor-Ju 14:00».")); return; }
+  if(!M.groups.length){ w.append(el("p","empty","Hali guruh yo'q. «Yangi guruh» tugmasini bosing, masalan «A1 · Du-Chor-Ju 14:00».")); return; }
   const list=el("div","glist");
   M.groups.forEach(g=>{ const c=el("article","gcard"); const b=bookById(g.book);
     const games=M.hist.filter(h=>h.gid===g.id), lastG=games[0];
@@ -1495,7 +1600,7 @@ function routeHash(){
   const hw=parseHw(h); if(hw){ SOLO.hw=hw; SOLO.sinov=null; SOLO.lock=hw.bid; Y.book=hw.bid; APP.view="solo"; SOLO.view="home"; return true; }
   return false;
 }
-{ const _r=render; render=function(){ document.body.classList.toggle("yk",APP.view==="solo"); _r(); }; }
+{ const _r=render; render=function(){ const g=APP.view==="game", st=g&&!S.started; document.body.classList.toggle("yk",!g||st); document.body.classList.toggle("hd",(!g&&APP.view!=="solo")||st); document.body.classList.toggle("hds",st); _r(); }; }
 routeHash(); APP.view="solo";
 window.addEventListener("hashchange",()=>{ if(routeHash()){ sStop(); render(); } });
 
